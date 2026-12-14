@@ -1,0 +1,514 @@
+/* ==========================================================================
+   Home page template
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Hero: background video
+   Square crop on mobile, full viewport height on desktop
+   -------------------------------------------------------------------------- */
+
+.home-hero {
+	position: relative;
+	aspect-ratio: 1 / 1;
+	overflow: hidden;
+	background-color: var(--colour-black);
+}
+
+.home-hero__video {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+/* PLACEHOLDER breakpoint, matches the header */
+@media (min-width: 768px) {
+	.home-hero {
+		aspect-ratio: auto;
+		height: 100vh;
+	}
+}
+
+/* --------------------------------------------------------------------------
+   Intro: tag, H1, intro text and clubhouse sketch
+   -------------------------------------------------------------------------- */
+
+.home-intro {
+	/* PLACEHOLDER: section padding and gaps between items. Side padding from .container */
+	padding-block: 4rem;
+	text-align: center;
+}
+
+.home-intro__tag {
+	margin: 0 0 1rem;
+	color: var(--colour-yellow);
+}
+
+.home-intro__heading {
+	max-width: 60rem;
+	margin: 0 auto 1.5rem;
+	font-size: clamp(2.25rem, 1.5rem + 2vw, 4rem);
+	line-height: 1.1;
+}
+
+.home-intro__text {
+	max-width: 55rem;
+	margin: 0 auto 2rem;
+	font-size: var(--text-body);
+	opacity: 0.8;
+}
+
+.home-intro__cta {
+	/* PLACEHOLDER: gap between the button and the sketch */
+	margin: 0 0 2.5rem;
+}
+
+.home-intro__sketch {
+	display: block;
+	width: 100%;
+	max-width: 45rem;
+	height: auto;
+	margin: 0 auto;
+	opacity: 0.9;
+}
+
+/* --------------------------------------------------------------------------
+   Course overview: header image, H2, text and CTA on the left (~60%).
+   Book a Tee Time in a white box on the right. Stacks on mobile
+   -------------------------------------------------------------------------- */
+
+.home-course {
+	/* PLACEHOLDER: section padding */
+	padding: 4rem 0;
+	background-color: var(--colour-off-white);
+}
+
+.home-course__inner {
+	display: grid;
+	gap: 2rem; /* PLACEHOLDER */
+	max-width: 61.25rem; /* 980px */
+}
+
+.home-course__media {
+	overflow: hidden;
+	margin-bottom: 2rem; /* PLACEHOLDER: gap between the image and the heading */
+	background-color: var(--colour-grey);
+}
+
+.home-course__image {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 3 / 2;
+	object-fit: cover;
+}
+
+.home-course__heading {
+	margin: 0 0 1rem;
+	font-size: clamp(1.75rem, 1.25rem + 1.5vw, 3rem); /* PLACEHOLDER */
+	line-height: 1.1;
+}
+
+.home-course__text {
+	max-width: 38rem;
+	margin: 0;
+	opacity: 0.8;
+}
+
+.home-course__cta {
+	/* PLACEHOLDER: gap between the text and the button */
+	margin: 1.5rem 0 0;
+}
+
+/* Book a Tee Time: white box, no image */
+.home-tee {
+	padding: 2rem; /* PLACEHOLDER */
+	background-color: #ffffff;
+}
+
+.home-tee__heading {
+	margin: 0 0 1rem;
+	font-size: clamp(1.3125rem, 0.9375rem + 1.125vw, 2.25rem); /* 25% smaller than the Course Overview heading */
+	line-height: 1.1;
+}
+
+.home-tee__text {
+	margin: 0 0 1.5rem;
+	opacity: 0.8;
+}
+
+.home-tee__cta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 1.5rem;
+	margin: 0;
+}
+
+/* PLACEHOLDER breakpoint, matches the header */
+@media (min-width: 768px) {
+	.home-course__inner {
+		grid-template-columns: 3fr 2fr; /* 60 / 40 */
+		gap: 3rem; /* PLACEHOLDER */
+		align-items: start;
+	}
+
+	/* Tee box sits at the bottom of the row, level with the Course Overview CTA */
+	.home-tee {
+		align-self: end;
+		padding: 3rem 2.5rem; /* PLACEHOLDER */
+	}
+}
+
+/* --------------------------------------------------------------------------
+   Golf: course image card linking to the Golf page.
+   Full container width, dark overlay so the white text stays readable.
+   Only the CTA is clickable; the image zooms when hovering the card
+   -------------------------------------------------------------------------- */
+
+.home-golf {
+	/* PLACEHOLDER: space above. The academy section's top padding gives the space below */
+	margin-top: 4rem;
+}
+
+.home-golf__card {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 28rem; /* PLACEHOLDER */
+	padding: 3rem 1.5rem; /* PLACEHOLDER */
+	overflow: hidden;
+	background-color: var(--colour-black);
+	color: var(--colour-white);
+	text-align: center;
+}
+
+.home-golf__image {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: transform 0.2s ease;
+}
+
+/* PLACEHOLDER: overlay strength */
+.home-golf__card::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background-color: color-mix(in srgb, var(--colour-black) 50%, transparent);
+}
+
+.home-golf__content {
+	position: relative;
+	z-index: 1;
+	max-width: 40rem;
+}
+
+.home-golf__tag {
+	margin: 0 0 1rem;
+}
+
+.home-golf__heading {
+	margin: 0 0 1rem;
+	color: inherit; /* White on the image, not the usual green heading colour */
+	font-size: clamp(1.75rem, 1.25rem + 1.5vw, 3rem); /* PLACEHOLDER, matches Course Overview */
+	line-height: 1.1;
+}
+
+.home-golf__text {
+	margin: 0 0 2rem;
+}
+
+/* Two buttons side by side, wrapping on narrow screens */
+.home-golf__cta {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 1rem; /* PLACEHOLDER */
+	margin: 0;
+}
+
+/* CTA over the photo: white outline, fills green on hover. Keeps its own style
+   rather than the standard green .button */
+.home-golf__link {
+	border-color: var(--colour-white);
+	background-color: transparent;
+	color: inherit;
+}
+
+/* Hover anywhere on the card: image zooms in. Only the button is a link */
+.home-golf__card:hover .home-golf__image,
+.home-golf__card:focus-within .home-golf__image {
+	transform: scale(1.075);
+}
+
+.home-golf__link:hover,
+.home-golf__link:focus-visible {
+	border-color: var(--colour-green);
+	background-color: var(--colour-green);
+	color: var(--colour-white);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.home-golf__image {
+		transition: none;
+	}
+}
+
+/* PLACEHOLDER breakpoint, matches the header */
+@media (min-width: 768px) {
+	.home-golf__card {
+		min-height: 36rem; /* PLACEHOLDER */
+	}
+}
+
+/* --------------------------------------------------------------------------
+   Golf academy: image on the left (~60%), text on the right.
+   Stacks on mobile, image first
+   -------------------------------------------------------------------------- */
+
+.home-academy {
+	/* PLACEHOLDER: section padding */
+	padding-block: 4rem;
+}
+
+.home-academy__inner {
+	display: grid;
+	gap: 2rem; /* PLACEHOLDER */
+}
+
+.home-academy__media {
+	overflow: hidden;
+	background-color: var(--colour-grey);
+}
+
+.home-academy__image {
+	display: block;
+	width: 100%;
+	height: 100%;
+	aspect-ratio: 3 / 2;
+	object-fit: cover;
+}
+
+.home-academy__tag {
+	margin: 0 0 1rem;
+	color: var(--colour-yellow);
+}
+
+.home-academy__heading {
+	margin: 0 0 1rem;
+	font-size: clamp(1.75rem, 1.25rem + 1.5vw, 3rem); /* PLACEHOLDER, matches Course Overview */
+	line-height: 1.1;
+}
+
+.home-academy__text {
+	margin: 0 0 1rem;
+	opacity: 0.8;
+}
+
+/* Stats: three figures in a row, number above its label */
+.home-academy__stats {
+	display: flex;
+	gap: 1.5rem; /* PLACEHOLDER */
+	margin: 1.5rem 0;
+	padding-block: 1rem;
+	border-block: 1px solid color-mix(in srgb, var(--colour-black) 15%, transparent);
+}
+
+.home-academy__stat {
+	display: flex;
+	flex-direction: column-reverse; /* Number shows above the label, label stays first for screen readers */
+	flex: 1;
+}
+
+.home-academy__stat dt {
+	letter-spacing: 0.1em; /* PLACEHOLDER: tighter so the labels fit */
+	line-height: 1.25;
+	opacity: 0.6;
+}
+
+.home-academy__stat dd {
+	margin: 0 0 0.5rem;
+	font-family: var(--font-heading);
+	font-size: 2.25rem; /* PLACEHOLDER */
+	line-height: 1.1;
+	color: var(--colour-green);
+}
+
+.home-academy__cta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 1.5rem;
+	margin: 0;
+}
+
+/* PLACEHOLDER breakpoint, matches the header */
+@media (min-width: 768px) {
+	.home-academy__inner {
+		grid-template-columns: 3fr 2fr; /* 60 / 40 */
+		gap: 3rem; /* PLACEHOLDER */
+		align-items: stretch;
+	}
+
+	/* Text sets the height; the image fills it, cropped to fit */
+	.home-academy__media {
+		position: relative;
+	}
+
+	.home-academy__image {
+		position: absolute;
+		inset: 0;
+		aspect-ratio: auto;
+	}
+
+	.home-academy__body {
+		padding-block: 3rem;
+	}
+}
+
+/* --------------------------------------------------------------------------
+   Weddings and events: same layout as the golf academy, flipped.
+   Text on the left, image on the right (~60%). Stacks on mobile, image first
+   -------------------------------------------------------------------------- */
+
+.home-weddings {
+	/* PLACEHOLDER: section padding */
+	padding-block: 4rem;
+	background-color: var(--colour-off-white); /* Separates it from the academy above */
+}
+
+.home-weddings__inner {
+	display: grid;
+	gap: 2rem; /* PLACEHOLDER */
+}
+
+/* Image first on mobile, text first in the markup for reading order */
+.home-weddings__media {
+	order: -1;
+	overflow: hidden;
+	background-color: var(--colour-grey);
+}
+
+.home-weddings__image {
+	display: block;
+	width: 100%;
+	height: 100%;
+	aspect-ratio: 3 / 2;
+	object-fit: cover;
+}
+
+.home-weddings__tag {
+	margin: 0 0 1rem;
+	color: var(--colour-yellow);
+}
+
+.home-weddings__heading {
+	margin: 0 0 1rem;
+	font-size: clamp(1.75rem, 1.25rem + 1.5vw, 2.65rem); /* PLACEHOLDER, matches the academy */
+	line-height: 1.1;
+}
+
+.home-weddings__text {
+	margin: 0 0 1rem;
+	opacity: 0.8;
+}
+
+.home-weddings__cta {
+	margin: 1.5rem 0 0;
+}
+
+/* PLACEHOLDER breakpoint, matches the header */
+@media (min-width: 768px) {
+	.home-weddings__inner {
+		grid-template-columns: 2fr 3fr; /* 40 / 60 */
+		gap: 3rem; /* PLACEHOLDER */
+		align-items: stretch;
+	}
+
+	/* Back to the right-hand column. Text sets the height; the image fills it */
+	.home-weddings__media {
+		order: 0;
+		position: relative;
+	}
+
+	.home-weddings__image {
+		position: absolute;
+		inset: 0;
+		aspect-ratio: auto;
+	}
+
+	.home-weddings__body {
+		padding-block: 3rem;
+	}
+}
+
+/* --------------------------------------------------------------------------
+   Course status and weather: small fixed white box, bottom left
+   -------------------------------------------------------------------------- */
+
+.course-status {
+	/* PLACEHOLDER: traffic light colours */
+	--status-open: var(--colour-lime);
+	--status-closed: #C8102E;
+
+	position: fixed;
+	left: 1rem;   /* PLACEHOLDER: position */
+	bottom: 1rem;
+	z-index: 90;  /* Below the site header and menu tray */
+	display: grid;
+	gap: 0.35rem;
+	padding: 0.75rem 1rem; /* PLACEHOLDER */
+	/* Pure white by design, not --colour-white (matches the hole cards) */
+	background-color: #ffffff;
+	box-shadow: 0 0.25rem 1rem color-mix(in srgb, var(--colour-black) 15%, transparent); /* PLACEHOLDER */
+	font-size: var(--text-body);
+	line-height: 1.3;
+}
+
+.course-status__row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.25rem 0.5rem;
+	margin: 0;
+}
+
+/* Traffic light: coloured dot with a soft glow */
+.course-status__light {
+	width: 0.65rem;
+	height: 0.65rem;
+	border-radius: 50%;
+}
+
+.course-status__light--open {
+	background-color: var(--status-open);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--status-open) 25%, transparent);
+}
+
+.course-status__light--closed {
+	background-color: var(--status-closed);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--status-closed) 25%, transparent);
+}
+
+.course-status__note,
+.course-status__wind {
+	letter-spacing: 0.1em; /* PLACEHOLDER: tighter than --tracking-small to keep the box small */
+	opacity: 0.6;
+}
+
+.course-status__value,
+.course-status__temp {
+	font-weight: 500;
+}
+
+.course-status__icon {
+	width: 0.65rem; /* Same width as the traffic light so the rows line up */
+	display: inline-flex;
+	justify-content: center;
+	color: var(--colour-green);
+}

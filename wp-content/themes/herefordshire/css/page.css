@@ -1,0 +1,434 @@
+/* ==========================================================================
+   Inner pages: shared sections used by the Golf, Club, Juniors and
+   Club Rules templates. Each template also has its own CSS file for
+   anything specific to that page.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Hero: static image with H1 and intro line overlaid
+   Same crop as the home page video: square on mobile, full viewport height
+   on desktop
+   -------------------------------------------------------------------------- */
+
+.page-hero {
+	position: relative;
+	display: flex;
+	align-items: center;   /* PLACEHOLDER: text vertically centred */
+	justify-content: center;
+	aspect-ratio: 1 / 1;
+	overflow: hidden;
+	background-color: var(--colour-black);
+	color: var(--colour-white);
+	text-align: center;
+}
+
+.page-hero__image {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+/* PLACEHOLDER: dark tint so the white text stays readable on any image */
+.page-hero::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background-color: color-mix(in srgb, var(--colour-black) 35%, transparent);
+}
+
+.page-hero__content {
+	position: relative;
+	z-index: 1;
+}
+
+.page-hero__heading {
+	margin: 0 0 1rem;
+	color: var(--colour-white);
+	font-size: clamp(2.5rem, 1.5rem + 3vw, 5rem); /* PLACEHOLDER */
+	line-height: 1.05;
+}
+
+.page-hero__text {
+	max-width: 36rem;
+	margin: 0 auto;
+	font-size: 1.1rem; /* PLACEHOLDER: body text is 0.9rem */
+}
+
+/* PLACEHOLDER breakpoint, matches the header */
+@media (min-width: 768px) {
+	.page-hero {
+		aspect-ratio: auto;
+		height: 100vh;
+	}
+}
+
+/* --------------------------------------------------------------------------
+   Intro: centred tag, H2, text and button. Same pattern as the home intro
+   -------------------------------------------------------------------------- */
+
+.page-intro {
+	/* PLACEHOLDER: section padding. Side padding from .container */
+	padding-block: 4rem;
+	text-align: center;
+}
+
+.page-intro__tag {
+	margin: 0 0 1rem;
+	color: var(--colour-yellow);
+}
+
+.page-intro__heading {
+	max-width: 40rem;
+	margin: 0 auto 1.5rem;
+	font-size: clamp(2rem, 1.25rem + 2vw, 3.5rem); /* PLACEHOLDER */
+	line-height: 1.1;
+}
+
+.page-intro__text {
+	max-width: 55rem;
+	margin-inline: auto;
+	opacity: 0.8;
+}
+
+.page-intro__text p {
+	margin: 0 0 1rem;
+}
+
+.page-intro__cta {
+	margin: 2rem 0 0;
+}
+
+/* Optional split: intro text with a photo beside it. Stacked on mobile,
+   text left and photo right from 768px. Photo capped at its native 544px */
+.page-intro__split .page-intro__text {
+	max-width: none;
+}
+
+.page-intro__image {
+	display: block;
+	width: 100%;
+	max-width: 34rem;
+	height: auto;
+	margin: 2.5rem auto 0;
+}
+
+@media (min-width: 768px) {
+	.page-intro__split {
+		display: grid;
+		grid-template-columns: 1fr 1fr; /* PLACEHOLDER: column split */
+		gap: 3rem; /* PLACEHOLDER */
+		align-items: center;
+		max-width: 70rem; /* PLACEHOLDER */
+		margin-inline: auto;
+		text-align: left;
+	}
+
+	.page-intro__split .page-intro__image {
+		margin: 0;
+	}
+}
+
+.page-intro__sketch {
+	display: block;
+	width: 100%;
+	max-width: 45rem;
+	height: auto;
+	margin: 2.5rem auto 0;
+	opacity: 0.9;
+}
+
+/* --------------------------------------------------------------------------
+   Section: left-aligned heading and text, like the home Course Overview.
+   Add .page-section--alt for the off-white background
+   -------------------------------------------------------------------------- */
+
+.page-section {
+	padding-block: 4rem; /* PLACEHOLDER */
+}
+
+.page-section--alt {
+	background-color: var(--colour-off-white);
+}
+
+.page-section__head {
+	margin-bottom: 2rem;
+}
+
+.page-section__tag {
+	margin: 0 0 1rem;
+	color: var(--colour-yellow);
+}
+
+.page-section__heading {
+	margin: 0 0 1rem;
+	font-size: clamp(1.75rem, 1.25rem + 1.5vw, 3rem); /* PLACEHOLDER, matches the home H2 */
+	line-height: 1.1;
+}
+
+.page-section__text {
+	max-width: 38rem;
+	opacity: 0.8;
+}
+
+.page-section__text p {
+	margin: 0 0 1rem;
+}
+
+.page-section__text p:last-child {
+	margin-bottom: 0;
+}
+
+.page-section__cta {
+	margin: 1.5rem 0 0;
+}
+
+/* Links inside running text */
+.page-section__text a,
+.page-intro__text a {
+	color: inherit;
+	text-decoration-color: var(--colour-yellow);
+	text-underline-offset: 0.2em;
+}
+
+.page-section__text a:hover,
+.page-intro__text a:hover {
+	color: var(--colour-yellow);
+}
+
+/* --------------------------------------------------------------------------
+   Card grid: white cards, one column on mobile, two or three on desktop.
+   Card style follows the hole cards on the home page
+   -------------------------------------------------------------------------- */
+
+.card-grid {
+	display: grid;
+	gap: 1rem; /* PLACEHOLDER */
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.info-card {
+	display: flex;
+	flex-direction: column;
+	padding: 1.5rem; /* PLACEHOLDER */
+	/* Pure white by design, not --colour-white (matches the hole cards) */
+	background-color: #ffffff;
+}
+
+.info-card__title {
+	margin: 0 0 0.75rem;
+	font-size: 1.5rem; /* PLACEHOLDER, matches the hole card title */
+	line-height: 1.2;
+}
+
+.info-card__text {
+	margin: 0 0 1rem;
+	opacity: 0.8;
+}
+
+/* Links sit at the bottom of the card */
+.info-card__links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1.5rem;
+	margin: auto 0 0;
+}
+
+/* PLACEHOLDER breakpoint */
+@media (min-width: 768px) {
+	.card-grid {
+		gap: 1.5rem;
+		grid-template-columns: repeat(2, 1fr);
+	}
+
+	.card-grid--3 {
+		grid-template-columns: repeat(3, 1fr);
+	}
+}
+
+/* --------------------------------------------------------------------------
+   Data table: small spaced-out rows, like the tee table on the hole cards
+   -------------------------------------------------------------------------- */
+
+.data-table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+.data-table caption {
+	margin-bottom: 0.75rem;
+	text-align: left;
+}
+
+.data-table th,
+.data-table td {
+	padding: 0.6rem 0;
+	font-weight: 400;
+	text-align: left;
+}
+
+.data-table td {
+	text-align: right;
+}
+
+.data-table tr {
+	border-top: 1px solid var(--colour-off-white);
+}
+
+/* --------------------------------------------------------------------------
+   Simple list: items separated by thin rules
+   -------------------------------------------------------------------------- */
+
+.rule-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.rule-list li {
+	padding: 0.75rem 0;
+	border-top: 1px solid color-mix(in srgb, var(--colour-black) 15%, transparent);
+}
+
+.rule-list li:last-child {
+	border-bottom: 1px solid color-mix(in srgb, var(--colour-black) 15%, transparent);
+}
+
+/* --------------------------------------------------------------------------
+   Disclosure: show/hide panel built on <details> and <summary>, so it works
+   with the keyboard and without JS. Reusable on any inner page:
+   <details class="disclosure">
+     <summary class="disclosure__summary text-small">Label</summary>
+     <div class="disclosure__content">…</div>
+   </details>
+   -------------------------------------------------------------------------- */
+
+.disclosure {
+	border-block: 1px solid color-mix(in srgb, var(--colour-black) 15%, transparent);
+}
+
+.disclosure + .disclosure {
+	border-top: 0;
+}
+
+.disclosure__summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	padding-block: 1rem;
+	color: var(--colour-green);
+	letter-spacing: 0.1em;
+	cursor: pointer;
+	list-style: none;
+	transition: color 0.2s ease;
+}
+
+/* Hide the default triangle (Safari) */
+.disclosure__summary::-webkit-details-marker {
+	display: none;
+}
+
+/* Plus sign that turns into a minus when open. PLACEHOLDER icon */
+.disclosure__summary::after {
+	content: "+";
+	flex-shrink: 0;
+	font-family: var(--font-body);
+	font-size: 1.25rem;
+	line-height: 1;
+	letter-spacing: 0;
+	transition: transform 0.2s ease;
+}
+
+.disclosure[open] > .disclosure__summary::after {
+	content: "\2212";
+	transform: rotate(180deg);
+}
+
+.disclosure__summary:hover {
+	color: var(--colour-yellow);
+}
+
+.disclosure__summary:focus-visible {
+	outline: 1px solid currentColor;
+	outline-offset: 4px;
+}
+
+.disclosure__content {
+	padding-bottom: 1rem;
+}
+
+/* Smooth open and close in browsers that support it; others just snap */
+@supports (interpolate-size: allow-keywords) {
+	.disclosure {
+		interpolate-size: allow-keywords;
+	}
+
+	.disclosure::details-content {
+		height: 0;
+		overflow: clip;
+		transition: height 0.3s ease, content-visibility 0.3s allow-discrete;
+	}
+
+	.disclosure[open]::details-content {
+		height: auto;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.disclosure__summary,
+	.disclosure__summary::after,
+	.disclosure::details-content {
+		transition: none;
+	}
+}
+
+/* --------------------------------------------------------------------------
+   Tabs: headings that switch between panels (see initTabs in base.js).
+   The selected tab looks like a section heading; the others are faded
+   -------------------------------------------------------------------------- */
+
+.tabs__list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 2rem; /* PLACEHOLDER */
+	margin: 0 0 1rem;
+}
+
+.tabs__tab {
+	margin: 0;
+	padding: 0 0 0.25rem;
+	border: 0;
+	border-bottom: 2px solid transparent;
+	background: none;
+	color: inherit;
+	font-family: var(--font-heading);
+	font-size: clamp(1.75rem, 1.25rem + 1.5vw, 3rem); /* matches .page-section__heading */
+	line-height: 1.1;
+	opacity: 0.4; /* PLACEHOLDER: unselected look */
+	cursor: pointer;
+	transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.tabs__tab:hover {
+	opacity: 0.7;
+}
+
+.tabs__tab[aria-selected="true"] {
+	border-bottom-color: var(--colour-yellow); /* PLACEHOLDER: selected underline */
+	opacity: 1;
+}
+
+.tabs__tab:focus-visible {
+	outline: 1px solid currentColor;
+	outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.tabs__tab {
+		transition: none;
+	}
+}

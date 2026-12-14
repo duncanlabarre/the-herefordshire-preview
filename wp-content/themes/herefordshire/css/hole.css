@@ -1,0 +1,286 @@
+/* ==========================================================================
+   Hole pages (single-hole.php). Hero and sections come from page.css, the
+   tee markers from hole-card.css and the downloads from course-downloads.css
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Hole picker (includes/hole-nav.php): numbered circles pinned to the
+   bottom of the hero. Two rows of 9 on mobile, one row on desktop.
+   The hole being viewed is filled yellow.
+   PLACEHOLDER design: first pass, for you to approve or change
+   -------------------------------------------------------------------------- */
+
+/* Small screens: the square hero is too short for the H1 and the picker,
+   so the hero grows to fit and the picker sits in the flow under the H1 */
+.page-hero--hole-nav {
+	flex-direction: column;
+	justify-content: flex-end;
+	aspect-ratio: auto;
+	min-height: 100vw; /* never shorter than the usual square */
+	padding-top: 8rem; /* PLACEHOLDER: clears the header logo */
+}
+
+.hole-nav {
+	--hole-nav-gap: 0.4rem; /* PLACEHOLDER */
+	/* 2rem circles, shrinking a touch on narrow phones so 9 still fit a row */
+	--hole-nav-size: min(2rem, (100vw - 2 * var(--gutter) - 8 * var(--hole-nav-gap)) / 9); /* PLACEHOLDER: 2rem */
+
+	position: relative;
+	z-index: 1; /* above the hero's dark tint */
+	align-self: stretch;
+	padding: 1.5rem var(--gutter) 1.25rem; /* PLACEHOLDER: bottom = space below the circles */
+	/* Soft dark fade behind the picker so it reads on bright photos. PLACEHOLDER strength */
+	background-image: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--colour-black) 55%, transparent));
+}
+
+.hole-nav__label {
+	margin: 0 0 0.75rem;
+	opacity: 0.8;
+}
+
+/* Max width fits exactly 9 circles, so 18 holes make two even rows */
+.hole-nav__list {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: var(--hole-nav-gap);
+	max-width: calc(9 * var(--hole-nav-size) + 8 * var(--hole-nav-gap));
+	margin: 0 auto;
+	padding: 0;
+	list-style: none;
+}
+
+.hole-nav__link {
+	display: grid;
+	place-items: center;
+	box-sizing: border-box; /* border inside the size, so 9 fit exactly */
+	width: var(--hole-nav-size);
+	height: var(--hole-nav-size);
+	border: 1px solid color-mix(in srgb, var(--colour-white) 60%, transparent);
+	border-radius: 50%;
+	color: var(--colour-white);
+	font-family: var(--font-body);
+	font-size: 0.8rem; /* PLACEHOLDER */
+	line-height: 1;
+	text-decoration: none;
+	transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.hole-nav__link:hover,
+.hole-nav__link:focus-visible {
+	border-color: var(--colour-white);
+	background-color: var(--colour-white);
+	color: var(--colour-green);
+}
+
+.hole-nav__link:focus-visible {
+	outline: 1px solid var(--colour-white);
+	outline-offset: 3px;
+}
+
+/* The hole being viewed */
+.hole-nav__link[aria-current="page"] {
+	border-color: var(--colour-yellow);
+	background-color: var(--colour-yellow);
+	color: var(--colour-white);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.hole-nav__link {
+		transition: none;
+	}
+}
+
+/* --------------------------------------------------------------------------
+   Tee stats and video: stacked on mobile, side by side on desktop. If a
+   hole only has one of them, it takes the full width.
+   PLACEHOLDER layout and styling until you give me the design
+   -------------------------------------------------------------------------- */
+
+.hole-details {
+	display: grid;
+	gap: 2.5rem; /* PLACEHOLDER */
+}
+
+.hole-stats {
+	width: 100%;
+	border-collapse: collapse;
+	text-align: left;
+}
+
+.hole-stats th,
+.hole-stats td {
+	padding: 0.75rem 0.5rem 0.75rem 0; /* PLACEHOLDER */
+}
+
+.hole-stats thead th {
+	color: var(--colour-yellow);
+	font-weight: 400;
+	letter-spacing: var(--tracking-small);
+	text-transform: uppercase;
+}
+
+.hole-stats tbody tr {
+	border-top: 1px solid color-mix(in srgb, var(--colour-black) 15%, transparent);
+}
+
+.hole-stats tbody th {
+	font-weight: 400;
+	white-space: nowrap;
+}
+
+.hole-stats .tee-marker {
+	margin-right: 0.5rem;
+}
+
+/* Figures in the heading font. PLACEHOLDER size */
+.hole-stats td {
+	font-family: var(--font-heading);
+	font-size: 1.5rem;
+	line-height: 1;
+}
+
+.hole-stats abbr {
+	text-decoration: none;
+}
+
+/* --------------------------------------------------------------------------
+   Pro Tips: green speech bubble under the stats and video, the full width
+   of the container with the text centred. Square corners to match the
+   rest of the site, a large quote mark and a tail at the bottom centre.
+   PLACEHOLDER styling throughout, for you to approve or change
+   -------------------------------------------------------------------------- */
+
+.pro-tips {
+	--pro-tips-bg: var(--colour-green);
+	--pro-tips-tail: 1.5rem; /* PLACEHOLDER: size of the tail */
+
+	position: relative;
+	margin-bottom: var(--pro-tips-tail); /* room for the tail */
+	padding: 2rem; /* PLACEHOLDER */
+	background-color: var(--pro-tips-bg);
+	color: var(--colour-white);
+	text-align: center;
+}
+
+/* Space between the stats / video and the bubble */
+.hole-details + .pro-tips {
+	margin-top: 3rem; /* PLACEHOLDER */
+}
+
+/* The tail: a triangle hanging below the middle of the bubble */
+.pro-tips::after {
+	content: "";
+	position: absolute;
+	top: 100%;
+	left: 50%;
+	width: calc(var(--pro-tips-tail) * 1.5);
+	height: var(--pro-tips-tail);
+	background-color: var(--pro-tips-bg);
+	clip-path: polygon(0 0, 100% 0, 50% 100%);
+	translate: -50% 0;
+}
+
+/* Large opening quote mark in the heading font. The glyph sits high in its
+   line box, so the negative margin pulls the heading up underneath it */
+.pro-tips__icon {
+	display: block;
+	height: 0.5em;
+	margin-bottom: 0.25rem;
+	color: var(--colour-yellow);
+	font-family: var(--font-heading);
+	font-size: 6rem; /* PLACEHOLDER */
+	line-height: 1;
+}
+
+.pro-tips__heading {
+	margin: 0 0 1rem;
+	color: inherit; /* headings are green elsewhere, which would vanish here */
+	font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem); /* PLACEHOLDER */
+	line-height: 1.1;
+}
+
+/* Text kept to a readable line length inside the wider bubble */
+.pro-tips__text {
+	max-width: 48rem; /* PLACEHOLDER */
+	margin-inline: auto;
+	opacity: 0.85;
+}
+
+.pro-tips__text > :first-child {
+	margin-top: 0;
+}
+
+.pro-tips__text > :last-child {
+	margin-bottom: 0;
+}
+
+.pro-tips__text a {
+	color: inherit;
+	text-decoration-color: var(--colour-yellow);
+	text-underline-offset: 0.2em;
+}
+
+.pro-tips__text a:hover {
+	color: var(--colour-yellow);
+}
+
+/* --------------------------------------------------------------------------
+   Video: fills its column at 16:9, whatever size the embed code says
+   -------------------------------------------------------------------------- */
+
+.hole-video {
+	position: relative;
+	aspect-ratio: 16 / 9;
+	background-color: var(--colour-black);
+}
+
+.hole-video iframe {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	border: 0;
+}
+
+/* PLACEHOLDER breakpoint, matches the header */
+@media (min-width: 768px) {
+	/* Full-height hero as usual, H1 centred, picker pinned to the bottom */
+	.page-hero--hole-nav {
+		justify-content: center;
+		min-height: 0;
+		padding-top: 0;
+	}
+
+	/* One row of up to 18 */
+	.hole-nav {
+		--hole-nav-size: 2.5rem; /* PLACEHOLDER */
+		--hole-nav-gap: 0.5rem;  /* PLACEHOLDER */
+
+		position: absolute;
+		right: 0;
+		bottom: 0;
+		left: 0;
+		padding-top: 5rem;
+		padding-bottom: 2.5rem; /* PLACEHOLDER */
+	}
+
+	.hole-nav__list {
+		max-width: none;
+	}
+
+	.hole-details {
+		grid-auto-flow: column;
+		grid-auto-columns: 1fr;
+		gap: 4rem; /* PLACEHOLDER */
+		align-items: start; /* PLACEHOLDER: top-aligned, could be centred */
+	}
+
+	.hole-details + .pro-tips {
+		margin-top: 4rem; /* PLACEHOLDER */
+	}
+
+	.pro-tips {
+		padding: 3rem; /* PLACEHOLDER */
+	}
+}

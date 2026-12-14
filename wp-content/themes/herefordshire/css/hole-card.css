@@ -1,0 +1,169 @@
+/* ==========================================================================
+   Hole card: used in the home page Course Overview scroller and the
+   holes archive grid (includes/hole-card.php)
+   ========================================================================== */
+
+.hole-card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+}
+
+.hole-card__media {
+	aspect-ratio: 1 / 1;
+	overflow: hidden;
+	background-color: var(--colour-grey);
+}
+
+.hole-card__image {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.hole-card__body {
+	flex: 1;
+	padding: 1.25rem 1.5rem; /* PLACEHOLDER */
+	/* Pure white by design, not --colour-white */
+	background-color: #ffffff;
+}
+
+/* Title on the left, View Details on the right */
+.hole-card__header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	margin-bottom: 0.5rem;
+}
+
+.hole-card__more {
+	flex-shrink: 0;
+	white-space: nowrap;
+}
+
+/* The whole card is the link, so hovering anywhere on it triggers the text link */
+.hole-card:hover .hole-card__more,
+.hole-card:focus-within .hole-card__more {
+	color: var(--colour-yellow);
+	text-decoration-color: var(--colour-yellow);
+}
+
+.hole-card__title {
+	margin: 0;
+	font-size: 1.5rem; /* PLACEHOLDER */
+	line-height: 1.2;
+}
+
+/* Stretched link: the title's link covers the whole card.
+   Not the View all button, which keeps the standard .button colours */
+.hole-card__link:not(.button) {
+	color: inherit;
+	text-decoration: none;
+}
+
+.hole-card__link::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+}
+
+.hole-card__link:focus-visible {
+	outline: none;
+}
+
+.hole-card:focus-within {
+	outline: 1px solid var(--colour-black);
+	outline-offset: 4px;
+}
+
+/* Hover / focus: image zooms in, clipped by .hole-card__media (overflow: hidden) */
+.hole-card__image {
+	transition: transform 0.2s ease;
+}
+
+.hole-card:hover .hole-card__image,
+.hole-card:focus-within .hole-card__image {
+	transform: scale(1.075);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.hole-card__image {
+		transition: none;
+	}
+}
+
+/* View-all card: the last card on the home page, covered by a white overlay */
+.hole-card__overlay {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 1.25rem; /* PLACEHOLDER */
+	padding: 1.5rem;
+	background-color: rgba(255, 255, 255, 0.8);
+	text-align: center;
+}
+
+.hole-card__overlay-heading {
+	max-width: 16rem;
+	margin: 0;
+	font-size: 1.75rem; /* PLACEHOLDER */
+	line-height: 1.15;
+}
+
+/* Tee table: one row per tee */
+.hole-card__tees {
+	width: 100%;
+	border-collapse: collapse;
+	letter-spacing: 0.1em; /* PLACEHOLDER: tighter than --tracking-small so the columns fit */
+}
+
+.hole-card__tees th,
+.hole-card__tees td {
+	padding: 0.35rem 0;
+	text-align: center;
+	font-weight: 400;
+}
+
+/* Tee column stays left aligned */
+.hole-card__tees th:first-child {
+	text-align: left;
+}
+
+.hole-card__tees thead th {
+	opacity: 0.6;
+}
+
+.hole-card__tees tbody tr {
+	border-top: 1px solid var(--colour-off-white);
+}
+
+.hole-card__tees abbr {
+	text-decoration: none;
+}
+
+/* Tee marker: small coloured dot */
+.tee-marker {
+	display: inline-block;
+	width: 0.75rem;
+	height: 0.75rem;
+	border-radius: 50%;
+	vertical-align: middle;
+	/* Keeps the white tee visible on a white card */
+	box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--colour-black) 30%, transparent);
+}
+
+.tee-marker--white  { background-color: var(--colour-tee-white); }
+.tee-marker--yellow { background-color: var(--colour-tee-yellow); }
+.tee-marker--red    { background-color: var(--colour-tee-red); }
+.tee-marker--blue   { background-color: var(--colour-tee-blue); }
+
+@media (min-width: 768px) {
+	.hole-card__media {
+		aspect-ratio: 2 / 1;
+	}
+}

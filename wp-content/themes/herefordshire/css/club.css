@@ -1,0 +1,32 @@
+/* ==========================================================================
+   Club page template
+   Shared hero and sections are in page.css
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Facilities: list runs into columns on wider screens
+   -------------------------------------------------------------------------- */
+
+/* PLACEHOLDER breakpoint */
+@media (min-width: 768px) {
+	.club-facilities {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		column-gap: 1.5rem;
+	}
+
+	/* Every item gets a bottom rule in the grid, so the rows line up */
+	.club-facilities li {
+		border-bottom: 1px solid color-mix(in srgb, var(--colour-black) 15%, transparent);
+	}
+}
+
+/* --------------------------------------------------------------------------
+   Club officials: role sits on the right of each name
+   -------------------------------------------------------------------------- */
+
+.club-officials__role {
+	float: right;
+	margin-left: 1rem;
+	opacity: 0.6;
+}

@@ -1,0 +1,95 @@
+/* ==========================================================================
+   Become A Member page template
+   Shared hero and sections are in page.css
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Benefits: links inside the cards
+   -------------------------------------------------------------------------- */
+
+.info-card__text a {
+	color: inherit;
+	text-decoration-color: var(--colour-yellow);
+	text-underline-offset: 0.2em;
+}
+
+.info-card__text a:hover {
+	color: var(--colour-yellow);
+}
+
+/* Icon beside each card heading */
+.benefit-card__title {
+	display: flex;
+	align-items: baseline;
+	gap: 0.75rem;
+}
+
+.benefit-card__title i {
+	flex-shrink: 0;
+	color: var(--colour-green); /* PLACEHOLDER colour */
+	font-size: 1.25rem; /* PLACEHOLDER size */
+}
+
+/* PLACEHOLDER breakpoints: two across on tablet (from page.css), four on desktop */
+@media (min-width: 1024px) {
+	.card-grid--4 {
+		grid-template-columns: repeat(4, 1fr);
+	}
+}
+
+/* --------------------------------------------------------------------------
+   Rates: stacked on mobile. From 1024px the intro is a narrow column that
+   sticks on the left while the rates scroll past on the right
+   -------------------------------------------------------------------------- */
+
+.rates-layout {
+	display: grid;
+}
+
+/* White card holding the rates table and the small print below it */
+.rates {
+	padding: 1.5rem; /* PLACEHOLDER, matches the info cards */
+	background-color: #ffffff; /* Pure white, matches the info cards */
+}
+
+/* PLACEHOLDER breakpoint and column widths */
+@media (min-width: 1024px) {
+	.rates-layout {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+		gap: 4rem;
+		align-items: start;
+	}
+
+	.rates-layout__intro {
+		position: sticky;
+		top: 8rem; /* PLACEHOLDER: clears the fixed header, matches scroll-padding-top in base.css */
+		margin-bottom: 0;
+	}
+}
+
+/* Header row: Rubik medium to set it apart from the rows */
+.rates__table thead th {
+	padding-top: 0;
+	font-weight: 500;
+}
+
+/* Price heading sits on the right, over the prices */
+.rates__table thead th:last-child {
+	text-align: right;
+}
+
+.rates__table thead tr {
+	border-top: 0;
+}
+
+/* Small print: plain small text, as the buggy note on the Golf page */
+.rates__notes {
+	margin: 1.5rem 0 0;
+	padding: 0;
+	list-style: none;
+	font-size: var(--text-small); /* PLACEHOLDER size */
+}
+
+.rates__notes li + li {
+	margin-top: 0.5rem;
+}

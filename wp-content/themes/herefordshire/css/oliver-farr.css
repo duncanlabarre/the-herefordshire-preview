@@ -1,0 +1,249 @@
+/* ==========================================================================
+   Oliver Farr Coaching page template
+   Shared hero, sections, cards and the show/hide disclosure are in page.css
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Calls to action: button and link side by side, wrapping on small screens
+   -------------------------------------------------------------------------- */
+
+.coaching-ctas {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 1rem 1.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   About Oliver: image and text stack on mobile, side by side on desktop.
+   Follows the golf academy section on the home page
+   -------------------------------------------------------------------------- */
+
+.coaching-about {
+	display: grid;
+	gap: 2rem; /* PLACEHOLDER */
+}
+
+.coaching-about__media {
+	overflow: hidden;
+	background-color: var(--colour-grey);
+}
+
+.coaching-about__image {
+	display: block;
+	width: 100%;
+	height: 100%;
+	aspect-ratio: 3 / 2;
+	object-fit: cover;
+}
+
+/* Stats: three figures in a row, number above its label */
+.coaching-stats {
+	display: flex;
+	gap: 1.5rem; /* PLACEHOLDER */
+	margin: 1.5rem 0;
+	padding-block: 1rem;
+	border-block: 1px solid color-mix(in srgb, var(--colour-black) 15%, transparent);
+}
+
+.coaching-stats__item {
+	display: flex;
+	flex-direction: column-reverse; /* Number shows above the label, label stays first for screen readers */
+	flex: 1;
+}
+
+.coaching-stats__item dt {
+	letter-spacing: 0.1em;
+	line-height: 1.25;
+	opacity: 0.6;
+}
+
+.coaching-stats__item dd {
+	margin: 0 0 0.5rem;
+	color: var(--colour-green);
+	font-family: var(--font-heading);
+	font-size: 2.25rem; /* PLACEHOLDER */
+	line-height: 1.1;
+}
+
+/* The stats already draw a line below, so the disclosure doesn't double it */
+.coaching-stats + .disclosure {
+	border-top: 0;
+}
+
+/* PLACEHOLDER breakpoint, matches the header */
+@media (min-width: 768px) {
+	.coaching-about {
+		grid-template-columns: 1fr 1fr;
+		gap: 3rem; /* PLACEHOLDER */
+		align-items: stretch;
+	}
+
+	/* Text sets the height; the image fills it, cropped to fit */
+	.coaching-about__media {
+		position: relative;
+	}
+
+	.coaching-about__image {
+		position: absolute;
+		inset: 0;
+		aspect-ratio: auto;
+	}
+}
+
+/* --------------------------------------------------------------------------
+   Junior Academy: centred heading, three pillars, group cards and contact
+   -------------------------------------------------------------------------- */
+
+.coaching-juniors__head {
+	text-align: center;
+}
+
+.coaching-pillars {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.75rem 2rem; /* PLACEHOLDER */
+	margin: 1.5rem 0 0;
+	padding: 0;
+	list-style: none;
+	font-size: var(--text-small);
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+.coaching-pillars i {
+	margin-right: 0.4rem;
+	color: var(--colour-yellow);
+}
+
+/* Group cards */
+.academy-group {
+	align-items: center;
+	text-align: center;
+	border: 1px solid color-mix(in srgb, var(--colour-black) 15%, transparent); /* PLACEHOLDER: cards sit on the plain background here */
+}
+
+.academy-group__icon {
+	display: grid;
+	place-items: center;
+	width: 3.5rem;
+	height: 3.5rem;
+	margin-bottom: 1rem;
+	border-radius: 50%;
+	background-color: var(--colour-green);
+	color: var(--colour-white);
+	font-size: 1.25rem;
+}
+
+.academy-group__when {
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+	margin: 0 0 1rem;
+	padding-bottom: 1rem;
+	border-bottom: 1px solid var(--colour-off-white);
+}
+
+.academy-group__when .text-small {
+	opacity: 0.6;
+}
+
+.academy-group__time {
+	color: var(--colour-yellow);
+	font-family: var(--font-heading);
+	font-size: 1.75rem; /* PLACEHOLDER */
+	line-height: 1.1;
+}
+
+/* Contact strip under the cards */
+.academy-contact {
+	margin-top: 2rem;
+	text-align: center;
+}
+
+.academy-contact__label {
+	margin: 0 0 0.75rem;
+	opacity: 0.6;
+}
+
+.academy-contact__links {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.75rem 2rem;
+	margin: 0;
+}
+
+.academy-contact__links a {
+	color: var(--colour-green);
+	font-family: var(--font-heading);
+	font-size: 1.5rem; /* PLACEHOLDER */
+	text-decoration: none;
+	transition: color 0.2s ease;
+}
+
+.academy-contact__links a:hover,
+.academy-contact__links a:focus-visible {
+	color: var(--colour-yellow);
+}
+
+.academy-contact__links a:focus-visible {
+	outline: 1px solid currentColor;
+	outline-offset: 4px;
+}
+
+.academy-contact__links i {
+	margin-right: 0.4rem;
+	font-size: 1rem;
+}
+
+/* --------------------------------------------------------------------------
+   Book a lesson: green gradient band, centred white text
+   -------------------------------------------------------------------------- */
+
+.coaching-book {
+	padding-block: 4rem; /* PLACEHOLDER */
+	color: var(--colour-white);
+	text-align: center;
+}
+
+.coaching-book__tag {
+	margin: 0 0 1rem;
+	opacity: 0.7;
+}
+
+.coaching-book__heading {
+	margin: 0 0 1.5rem;
+	color: var(--colour-white);
+	font-size: clamp(2rem, 1.25rem + 2vw, 3.5rem); /* PLACEHOLDER, matches the intro H2 */
+	line-height: 1.1;
+}
+
+.coaching-book__text {
+	max-width: 40rem;
+	margin: 0 auto 2rem;
+	opacity: 0.85;
+}
+
+.coaching-book__text p {
+	margin: 0 0 1rem;
+}
+
+/* PLACEHOLDER: white outline buttons on the green, filling white on hover */
+.coaching-book .button {
+	border-color: var(--colour-white);
+}
+
+.coaching-book .button:hover,
+.coaching-book .button:focus-visible {
+	background-color: var(--colour-white);
+	color: var(--colour-green);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.academy-contact__links a {
+		transition: none;
+	}
+}

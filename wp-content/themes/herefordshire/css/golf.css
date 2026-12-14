@@ -1,0 +1,138 @@
+/* ==========================================================================
+   Golf page template
+   Shared hero and sections are in page.css
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Green fees: months shown under the card title
+   -------------------------------------------------------------------------- */
+
+.golf-fees__months {
+	display: block;
+	margin-top: 0.5rem;
+	color: var(--colour-yellow);
+}
+
+/* --------------------------------------------------------------------------
+   Equipment hire: whole section centred, small print under the copy
+   -------------------------------------------------------------------------- */
+
+.golf-hire {
+	text-align: center;
+}
+
+.golf-hire .page-section__text {
+	margin-inline: auto;
+}
+
+/* Plain small print rather than the uppercase .text-small callout style */
+.golf-hire__note {
+	font-size: var(--text-small); /* PLACEHOLDER size */
+}
+
+/* --------------------------------------------------------------------------
+   Stay and play: overlapping cabin photos beside the copy and booking links.
+   Spacing, offsets and the frame are PLACEHOLDERS
+   -------------------------------------------------------------------------- */
+
+.golf-stay {
+	display: grid;
+	gap: 3rem;
+	align-items: center;
+}
+
+/* Main photo takes most of the width; the inset overlaps its bottom right */
+.golf-stay__images {
+	position: relative;
+	padding-bottom: 18%; /* room for the inset to hang below the main photo */
+}
+
+.golf-stay__image {
+	display: block;
+	height: auto;
+}
+
+.golf-stay__image--main {
+	width: 80%;
+}
+
+.golf-stay__image--inset {
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	width: 50%;
+	/* Frame in the section background so the inset reads as a separate photo */
+	border: 0.5rem solid var(--colour-white);
+	box-sizing: border-box;
+}
+
+/* Cabin list: thin rules between rows, name on the left, links on the right */
+.golf-stay__list {
+	margin: 2rem 0 0;
+	padding: 0;
+	list-style: none;
+	border-top: 1px solid color-mix(in srgb, var(--colour-black) 15%, transparent);
+}
+
+.golf-stay__item {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 0.5rem 1.5rem;
+	padding-block: 1.25rem;
+	border-bottom: 1px solid color-mix(in srgb, var(--colour-black) 15%, transparent);
+}
+
+.golf-stay__name {
+	margin: 0;
+	font-size: 1.5rem; /* matches .info-card__title */
+	line-height: 1.2;
+}
+
+.golf-stay__links {
+	display: flex;
+	gap: 1.5rem;
+	margin: 0;
+}
+
+/* PLACEHOLDER breakpoint: photos left, copy right */
+@media (min-width: 768px) {
+	.golf-stay {
+		grid-template-columns: 1fr 1fr;
+		gap: 4rem;
+	}
+}
+
+/* --------------------------------------------------------------------------
+   Society and corporate packages: copy left, photo right.
+   Gap and breakpoint are PLACEHOLDERS, matching the stay and play section
+   -------------------------------------------------------------------------- */
+
+.golf-society {
+	display: grid;
+	gap: 3rem;
+	align-items: center;
+}
+
+.golf-society__image {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+@media (min-width: 768px) {
+	.golf-society {
+		grid-template-columns: 1fr 1fr;
+		gap: 4rem;
+		align-items: stretch;
+	}
+
+	/* Photo matches the height of the copy. height: 0 stops the photo setting
+	   the row height, min-height then stretches it to fill; it crops to fit */
+	.golf-society__image {
+		height: 0;
+		min-height: 100%;
+		object-fit: cover;
+	}
+}

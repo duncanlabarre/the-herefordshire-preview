@@ -1,0 +1,53 @@
+/* ==========================================================================
+   Course downloads (includes/course-downloads.php): on the holes archive
+   and each hole page. The popovers themselves are styled in base.css
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Downloads: one row per document, each opening a popover.
+   PLACEHOLDER styling until you give me the design
+   -------------------------------------------------------------------------- */
+
+.downloads-list {
+	max-width: 38rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	border-top: 1px solid var(--colour-off-white);
+}
+
+.downloads-list__item {
+	border-bottom: 1px solid var(--colour-off-white);
+}
+
+.downloads-list__button {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	width: 100%;
+	padding: 1rem 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
+	transition: color 0.2s ease;
+}
+
+.downloads-list__button:hover,
+.downloads-list__button:focus-visible {
+	color: var(--colour-yellow);
+}
+
+.downloads-list__button:focus-visible {
+	outline: 1px solid currentColor;
+	outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.downloads-list__button {
+		transition: none;
+	}
+}

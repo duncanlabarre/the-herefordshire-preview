@@ -1,0 +1,67 @@
+/* ==========================================================================
+   Club Rules page template
+   Shared hero and sections are in page.css
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Local rules: numbered list with large serif numbers
+   -------------------------------------------------------------------------- */
+
+.rules-list {
+	max-width: 55rem;
+	margin: 0 auto;
+	padding: 0;
+	list-style: none;
+	counter-reset: rule;
+}
+
+.rules-list__item {
+	position: relative;
+	padding: 1.5rem 0 1.5rem 3.5rem; /* PLACEHOLDER */
+	border-top: 1px solid color-mix(in srgb, var(--colour-black) 15%, transparent);
+	counter-increment: rule;
+}
+
+.rules-list__item::before {
+	content: counter(rule);
+	position: absolute;
+	top: 1.25rem;
+	left: 0;
+	color: var(--colour-yellow);
+	font-family: var(--font-heading);
+	font-size: 2.5rem; /* PLACEHOLDER */
+	line-height: 1;
+}
+
+.rules-list__title {
+	margin: 0 0 0.5rem;
+	font-size: 1.5rem; /* PLACEHOLDER */
+	line-height: 1.2;
+}
+
+.rules-list__item p {
+	margin: 0 0 0.75rem;
+	opacity: 0.8;
+}
+
+.rules-list__item p:last-child {
+	margin-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Buggy rules: icon beside each line
+   -------------------------------------------------------------------------- */
+
+.buggy-rules li {
+	display: flex;
+	gap: 0.75rem;
+}
+
+.buggy-rules i {
+	flex-shrink: 0;
+	margin-top: 0.3em;
+}
+
+/* PLACEHOLDER colours for the icons */
+.buggy-rules--do i   { color: var(--colour-green); }
+.buggy-rules--dont i { color: var(--colour-yellow); }

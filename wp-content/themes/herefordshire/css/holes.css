@@ -1,0 +1,24 @@
+/* ==========================================================================
+   Holes archive (/holes/). Hero and sections come from page.css, the
+   cards from hole-card.css
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Holes grid: one column on mobile, three on desktop. No scrolling
+   -------------------------------------------------------------------------- */
+
+.holes-grid {
+	display: grid;
+	gap: 1rem; /* PLACEHOLDER, matches .card-grid */
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* PLACEHOLDER breakpoint, matches the header */
+@media (min-width: 768px) {
+	.holes-grid {
+		grid-template-columns: repeat(3, 1fr);
+		gap: 1.5rem;
+	}
+}
