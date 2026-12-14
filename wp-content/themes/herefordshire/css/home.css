@@ -210,6 +210,7 @@
 
 .home-golf__tag {
 	margin: 0 0 1rem;
+	color: var(--colour-yellow);
 }
 
 .home-golf__heading {
@@ -232,12 +233,20 @@
 	margin: 0;
 }
 
-/* CTA over the photo: white outline, fills green on hover. Keeps its own style
-   rather than the standard green .button */
+/* CTAs over the photo: solid fill, white outline with no fill on hover.
+   Plan Your Round is green, Become a Member is yellow */
 .home-golf__link {
-	border-color: var(--colour-white);
-	background-color: transparent;
-	color: inherit;
+	color: var(--colour-white);
+}
+
+.home-golf__link--green {
+	border-color: var(--colour-green);
+	background-color: var(--colour-green);
+}
+
+.home-golf__link--yellow {
+	border-color: var(--colour-yellow);
+	background-color: var(--colour-yellow);
 }
 
 /* Hover anywhere on the card: image zooms in. Only the button is a link */
@@ -248,8 +257,8 @@
 
 .home-golf__link:hover,
 .home-golf__link:focus-visible {
-	border-color: var(--colour-green);
-	background-color: var(--colour-green);
+	border-color: var(--colour-white);
+	background-color: transparent;
 	color: var(--colour-white);
 }
 

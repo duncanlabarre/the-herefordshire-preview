@@ -211,7 +211,7 @@
 
 .coaching-book__tag {
 	margin: 0 0 1rem;
-	opacity: 0.7;
+	color: var(--colour-yellow);
 }
 
 .coaching-book__heading {
@@ -222,7 +222,7 @@
 }
 
 .coaching-book__text {
-	max-width: 40rem;
+	max-width: 47rem;
 	margin: 0 auto 2rem;
 	opacity: 0.85;
 }
