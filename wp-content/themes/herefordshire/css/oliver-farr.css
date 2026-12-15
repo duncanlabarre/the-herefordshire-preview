@@ -200,12 +200,13 @@
 }
 
 /* --------------------------------------------------------------------------
-   Book a lesson: green gradient band, centred white text
+   Book a lesson: off-white band, centred text. Off-white rather than green
+   so it doesn't run into the green site footer below it
    -------------------------------------------------------------------------- */
 
 .coaching-book {
 	padding-block: 4rem; /* PLACEHOLDER */
-	color: var(--colour-white);
+	background-color: var(--colour-off-white);
 	text-align: center;
 }
 
@@ -216,7 +217,6 @@
 
 .coaching-book__heading {
 	margin: 0 0 1.5rem;
-	color: var(--colour-white);
 	font-size: clamp(2rem, 1.25rem + 2vw, 3.5rem); /* PLACEHOLDER, matches the intro H2 */
 	line-height: 1.1;
 }
@@ -224,22 +224,10 @@
 .coaching-book__text {
 	max-width: 47rem;
 	margin: 0 auto 2rem;
-	opacity: 0.85;
 }
 
 .coaching-book__text p {
 	margin: 0 0 1rem;
-}
-
-/* PLACEHOLDER: white outline buttons on the green, filling white on hover */
-.coaching-book .button {
-	border-color: var(--colour-white);
-}
-
-.coaching-book .button:hover,
-.coaching-book .button:focus-visible {
-	background-color: var(--colour-white);
-	color: var(--colour-green);
 }
 
 @media (prefers-reduced-motion: reduce) {

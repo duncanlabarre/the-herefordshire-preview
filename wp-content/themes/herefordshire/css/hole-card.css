@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Hole card: used in the home page Course Overview scroller and the
+   Hole card: used in the Course Overview scroller (Golf page) and the
    holes archive grid (includes/hole-card.php)
    ========================================================================== */
 
@@ -166,4 +166,37 @@
 	.hole-card__media {
 		aspect-ratio: 2 / 1;
 	}
+}
+
+/* --------------------------------------------------------------------------
+   Course Overview section (includes/course-overview.php): heading and intro
+   on the left, arrow buttons on the right, then the hole card scroller.
+   Spacing and breakpoint are PLACEHOLDERS, matching .page-section
+   -------------------------------------------------------------------------- */
+
+.course-overview {
+	padding-block: 4rem; /* PLACEHOLDER, matches .page-section */
+}
+
+.course-overview__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 1.5rem;
+	margin-bottom: 2rem;
+}
+
+.course-overview__intro {
+	max-width: 40rem; /* PLACEHOLDER */
+}
+
+.course-overview__heading {
+	margin: 0 0 1rem;
+	font-size: clamp(1.75rem, 1.25rem + 1.5vw, 3rem); /* PLACEHOLDER, matches the other H2s */
+	line-height: 1.1;
+}
+
+.course-overview__text {
+	margin: 0;
 }

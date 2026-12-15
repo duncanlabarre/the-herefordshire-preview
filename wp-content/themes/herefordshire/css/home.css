@@ -335,6 +335,7 @@
 }
 
 .home-academy__stat dt {
+	max-width: 8em; /* Wraps the labels to two lines, e.g. "Challenge / Tour wins" */
 	letter-spacing: 0.1em; /* PLACEHOLDER: tighter so the labels fit */
 	line-height: 1.25;
 	opacity: 0.6;
@@ -377,6 +378,70 @@
 
 	.home-academy__body {
 		padding-block: 3rem;
+	}
+}
+
+/* --------------------------------------------------------------------------
+   Pro Shop: full screen width banner image with a --colour-black overlay
+   in hard light blend mode. Centred copy, max width ~50rem
+   -------------------------------------------------------------------------- */
+
+.home-pro-shop {
+	position: relative;
+	isolation: isolate; /* Keeps the overlay blending with the banner only */
+	padding-block: 6rem; /* PLACEHOLDER */
+	background-image: url("https://duncanlabarre.github.io/the-herefordshire-preview/wp-content/themes/herefordshire/images/homepage/pro-shop-banner.jpg");
+	background-position: center;
+	background-size: cover;
+	color: var(--colour-white);
+	text-align: center;
+}
+
+.home-pro-shop__overlay {
+	position: absolute;
+	inset: 0;
+	background-color: var(--colour-black); /* #283A3C */
+	mix-blend-mode: hard-light;
+}
+
+.home-pro-shop__content {
+	position: relative;
+	z-index: 1;
+	max-width: 50rem;
+}
+
+.home-pro-shop__tag {
+	margin: 0 0 1rem;
+	color: var(--colour-yellow);
+}
+
+.home-pro-shop__heading {
+	margin: 0 0 1rem;
+	color: inherit; /* White on the image, not the usual green heading colour */
+	font-size: clamp(1.75rem, 1.25rem + 1.5vw, 3rem); /* PLACEHOLDER, matches Golf at The Herefordshire */
+	line-height: 1.1;
+}
+
+.home-pro-shop__text {
+	margin: 0 0 2rem;
+}
+
+.home-pro-shop__cta {
+	margin: 0;
+}
+
+/* PLACEHOLDER: hover matches the Golf card CTAs, white outline with no fill,
+   so the button stays readable on the dark banner */
+.home-pro-shop__link:hover,
+.home-pro-shop__link:focus-visible {
+	border-color: var(--colour-white);
+	color: var(--colour-white);
+}
+
+/* PLACEHOLDER breakpoint, matches the header */
+@media (min-width: 768px) {
+	.home-pro-shop {
+		padding-block: 8rem; /* PLACEHOLDER */
 	}
 }
 

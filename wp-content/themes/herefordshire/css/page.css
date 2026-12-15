@@ -6,8 +6,10 @@
 
 /* --------------------------------------------------------------------------
    Hero: static image with H1 and intro line overlaid
-   Same crop as the home page video: square on mobile, full viewport height
-   on desktop
+   Square on mobile, full viewport height on desktop, never taller than
+   48rem (768px). The text is centred, then nudged down by the top padding
+   so it looks balanced with the fixed header over the top. As the text is
+   centred, every 2rem added to the top padding moves it down by 1rem
    -------------------------------------------------------------------------- */
 
 .page-hero {
@@ -15,7 +17,12 @@
 	display: flex;
 	align-items: center;   /* PLACEHOLDER: text vertically centred */
 	justify-content: center;
+	box-sizing: border-box;
 	aspect-ratio: 1 / 1;
+	max-height: 48rem;     /* 768px */
+	/* A fifth of the header height (--header-height is set in base.css with the
+	   header sizes), plus 2rem to take 1rem off the space under the text */
+	padding-top: calc(var(--header-height) / 5 + 2rem);
 	overflow: hidden;
 	background-color: var(--colour-black);
 	color: var(--colour-white);
@@ -431,4 +438,75 @@
 	.tabs__tab {
 		transition: none;
 	}
+}
+
+/* --------------------------------------------------------------------------
+   Split sections: photo beside the copy (Pro Shop, Club).
+   Stacked on mobile, two columns from 768px. The photo sits on whichever
+   side it comes in the markup. Column split and gaps are PLACEHOLDERS
+   -------------------------------------------------------------------------- */
+
+.split {
+	display: grid;
+	gap: 2.5rem;
+}
+
+.split__image {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+/* Optional column holding the photo plus more content, e.g. a card */
+.split__aside {
+	display: grid;
+	gap: 1.5rem;
+}
+
+/* PLACEHOLDER breakpoint */
+@media (min-width: 768px) {
+	.split {
+		grid-template-columns: 1fr 1fr;
+		gap: 3rem;
+		align-items: center;
+	}
+
+	/* --fill: the photo stretches to the height of the copy beside it and
+	   is cropped to fit. height: 0 stops the photo's own height from making
+	   the row taller; min-height: 100% then fills the row */
+	.split--fill {
+		align-items: stretch;
+	}
+
+	.split--fill .split__image {
+		height: 0;
+		min-height: 100%;
+		object-fit: cover;
+	}
+}
+
+/* --------------------------------------------------------------------------
+   Partners: row of brand logos (includes/partners.php), all centred.
+   Logo height is a PLACEHOLDER
+   -------------------------------------------------------------------------- */
+
+.partners-section .page-section__head {
+	text-align: center;
+}
+
+.partners {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	align-items: center;
+	gap: 2rem 3rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.partners__logo {
+	display: block;
+	width: auto;
+	height: 3rem;
 }

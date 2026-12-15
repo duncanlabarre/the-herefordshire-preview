@@ -185,9 +185,11 @@ h6 {
    Fixed over the top of the page. Gets .is-scrolled from js/base.js
    -------------------------------------------------------------------------- */
 
-/* Header sizes, shared with the menu tray so its links and logo line up with the header */
+/* Header sizes, shared with the menu tray so its links and logo line up with
+   the header, and with the page hero so it can centre its text below the header */
 .site-header,
-.drawer--menu {
+.drawer--menu,
+.page-hero {
 	/* Logo width at the top and once scrolled. Small screens are 25% smaller
 	   than the 9rem used on wider screens (set in the breakpoint below) */
 	--logo-width: 6.75rem;
@@ -209,6 +211,10 @@ h6 {
 	/* Burger size, and the gap between Book now and the burger */
 	--burger-size: 1.75rem;
 	--header-gap: 1rem;
+
+	/* Header height at the top of the page, before scrolling. Worked out from
+	   the logo (191 x 219px image) plus the padding above and below it */
+	--header-height: calc(var(--logo-width) * 219 / 191 + var(--header-pad-y) * 2 + var(--header-pad-top-extra));
 }
 
 .site-header {
@@ -225,12 +231,25 @@ h6 {
 	padding: calc(var(--header-pad-y) + var(--header-pad-top-extra)) var(--header-inset) var(--header-pad-y);
 	color: var(--colour-white);
 	background-color: transparent;
+	transition: background-color 0.3s ease, padding-top 0.3s ease, padding-bottom 0.3s ease;
+}
+
+/* Dark fade behind the header items, on its own layer so it can fade out
+   as the green comes in on scroll. It fades to nothing over 10rem, or by the
+   bottom of the header if that comes first (small screens, where the header
+   is shorter than 10rem), so it never stops with a visible edge */
+.site-header::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1; /* behind the header items, in front of the green */
+	pointer-events: none;
 	background-image: linear-gradient(
 		180deg,
 		color-mix(in srgb, var(--colour-black) 80%, transparent) 0,
-		transparent 10rem
+		transparent min(10rem, 100%)
 	);
-	transition: background-color 0.3s ease, padding-top 0.3s ease, padding-bottom 0.3s ease;
+	transition: opacity 0.3s ease;
 }
 
 .site-header.is-scrolled {
@@ -238,6 +257,11 @@ h6 {
 	padding-top: calc(var(--header-pad-y) / 2);
 	padding-bottom: calc(var(--header-pad-y) / 2);
 	background-color: color-mix(in srgb, var(--colour-green) 90%, transparent);
+}
+
+/* No dark fade once scrolled, just the green: the two crossfade */
+.site-header.is-scrolled::before {
+	opacity: 0;
 }
 
 .site-header a {
@@ -543,15 +567,17 @@ h6 {
 	z-index: 300;
 	pointer-events: none;
 	background-color: transparent;
-	background-image: none;
-	/* Background goes as the tray comes out, not on click.
-	   allow-discrete lets the gradient switch off after the delay */
+	/* Background goes as the tray comes out, not on click */
 	transition:
 		background-color var(--menu-tray-time) ease var(--menu-tray-delay),
-		background-image 0s linear var(--menu-tray-delay),
 		padding-top 0.3s ease,
 		padding-bottom 0.3s ease;
-	transition-behavior: allow-discrete;
+}
+
+/* The dark fade switches off as the tray comes out, as before */
+.has-open-drawer .site-header::before {
+	opacity: 0;
+	transition: opacity 0s linear var(--menu-tray-delay);
 }
 
 /* Hidden as the tray comes out. Existing transitions repeated so they still work */
@@ -751,7 +777,8 @@ h6 {
 /* PLACEHOLDER breakpoint */
 @media (min-width: 768px) {
 	.site-header,
-	.drawer--menu {
+	.drawer--menu,
+	.page-hero {
 		--logo-width: 9rem;
 		--header-pad-y: 0.5rem;
 		--header-pad-x: 2rem;
@@ -995,6 +1022,190 @@ h6 {
 	.dialog[open],
 	.dialog[open]::backdrop {
 		animation: none;
+	}
+}
+
+/* --------------------------------------------------------------------------
+   Site footer
+   Brand gradient, white text. Logo centred above the link columns,
+   copyright and legal links in a thin bar along the bottom.
+   PLACEHOLDER style throughout, awaiting design sign-off
+   -------------------------------------------------------------------------- */
+
+.site-footer {
+	padding-block: 4rem 1.5rem;
+	background: var(--gradient-green);
+	color: var(--colour-white);
+}
+
+.site-footer__brand {
+	margin-bottom: 3rem;
+	text-align: center;
+}
+
+.site-footer__logo {
+	display: inline-block;
+}
+
+.site-footer__logo img {
+	display: block;
+	width: 5rem; /* PLACEHOLDER */
+	height: auto;
+}
+
+.site-footer__est {
+	margin: 1rem 0 0;
+	color: color-mix(in srgb, var(--colour-white) 60%, transparent);
+}
+
+/* Columns: two across on small screens, then a single row (see breakpoint) */
+.site-footer__columns {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 2.5rem 1.5rem;
+	padding-block: 2.5rem;
+	border-top: 1px solid color-mix(in srgb, var(--colour-white) 15%, transparent);
+}
+
+.site-footer__heading {
+	margin: 0 0 1rem;
+	color: var(--colour-yellow);
+	font-weight: 500;
+}
+
+.site-footer__list,
+.site-footer__social,
+.site-footer__legal {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.site-footer__list li + li {
+	margin-top: 0.4rem;
+}
+
+.site-footer__address {
+	margin-bottom: 0.75rem;
+	font-style: normal;
+}
+
+/* Links: white, turn yellow on hover, as .text-link */
+.site-footer__link,
+.site-footer__social-link {
+	color: inherit;
+	text-decoration: none;
+	transition: color 0.2s ease;
+}
+
+.site-footer__link:hover,
+.site-footer__link:focus-visible,
+.site-footer__social-link:hover,
+.site-footer__social-link:focus-visible {
+	color: var(--colour-yellow);
+}
+
+.site-footer__link:focus-visible,
+.site-footer__social-link:focus-visible {
+	outline: 1px solid currentColor;
+	outline-offset: 4px;
+}
+
+/* Email address stays on one line. The Contact column is given the room
+   for it at each breakpoint (see below) */
+.site-footer__list a[href^="mailto:"] {
+	white-space: nowrap;
+}
+
+/* Small screens: Visit and Contact take a full row each, link columns two across */
+.site-footer__col--visit,
+.site-footer__col--contact {
+	grid-column: 1 / -1;
+}
+
+/* Social icons: thin round outline, filled on hover */
+.site-footer__social {
+	display: flex;
+	gap: 0.6rem;
+	margin-top: 1.5rem;
+}
+
+.site-footer__social-link {
+	display: grid;
+	place-items: center;
+	width: 2.25rem;
+	height: 2.25rem;
+	border: 1px solid color-mix(in srgb, var(--colour-white) 30%, transparent);
+	border-radius: 50%;
+	font-size: 0.85rem;
+	transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.site-footer__social-link:hover,
+.site-footer__social-link:focus-visible {
+	border-color: var(--colour-yellow);
+}
+
+/* Bottom bar: copyright and privacy policy. Smaller and fainter than
+   the rest of the footer, with normal letter spacing and case */
+.site-footer__bottom {
+	font-size: 0.6rem; /* 9.6px */
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: center;
+	gap: 0.75rem 2rem;
+	padding-top: 1.5rem;
+	border-top: 1px solid color-mix(in srgb, var(--colour-white) 15%, transparent);
+	color: color-mix(in srgb, var(--colour-white) 40%, transparent);
+}
+
+.site-footer__copyright {
+	margin: 0;
+}
+
+.site-footer__legal {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 1.5rem;
+}
+
+@media (min-width: 768px) {
+	.site-footer {
+		padding-top: 5rem;
+	}
+
+	/* Three across: Visit, then Contact over two columns; links on the next row */
+	.site-footer__columns {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.site-footer__col--visit {
+		grid-column: auto;
+	}
+
+	.site-footer__col--contact {
+		grid-column: span 2;
+	}
+}
+
+/* PLACEHOLDER breakpoint: all five columns in one row. Contact is as wide
+   as the email address, the rest share what's left */
+@media (min-width: 1024px) {
+	.site-footer__columns {
+		grid-template-columns: minmax(0, 1fr) max-content repeat(3, minmax(0, 1fr));
+		gap: 2rem;
+	}
+
+	.site-footer__col--contact {
+		grid-column: auto;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.site-footer__link,
+	.site-footer__social-link {
+		transition: none;
 	}
 }
 

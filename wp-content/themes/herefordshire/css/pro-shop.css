@@ -1,0 +1,73 @@
+/* ==========================================================================
+   Pro Shop page template (Pro Shop, Repair Centre and Trackman Studio)
+   Shared hero and sections are in page.css
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Intro: left-aligned rather than centred, with the photo beside it.
+   Layout comes from the split section in page.css
+   -------------------------------------------------------------------------- */
+
+.pro-shop-intro {
+	text-align: left;
+}
+
+.pro-shop-intro .page-intro__heading,
+.pro-shop-intro .page-intro__text {
+	margin-inline: 0;
+}
+
+/* So the photo ends level with the last line of copy */
+.pro-shop-intro .page-intro__text p:last-child {
+	margin-bottom: 0;
+}
+
+/* Space above and below the copy makes the photo beside it taller, as the
+   photo is cropped to the height of this column. Desktop only, as the
+   photo sits below the copy on mobile */
+@media (min-width: 768px) {
+	.pro-shop-intro .split__content {
+		padding-block: 4rem; /* PLACEHOLDER */
+	}
+}
+
+/* --------------------------------------------------------------------------
+   Opening times: months under the card title, small print under the cards.
+   Same treatment as the green fees on the Golf page
+   -------------------------------------------------------------------------- */
+
+.pro-shop-hours__months {
+	display: block;
+	margin-top: 0.5rem;
+	color: var(--colour-yellow);
+}
+
+/* Plain small print rather than the uppercase .text-small callout style */
+.pro-shop-hours__note {
+	margin: 1.5rem 0 0;
+	font-size: var(--text-small); /* PLACEHOLDER size */
+}
+
+/* --------------------------------------------------------------------------
+   Repair Centre: services list in two columns beside the photo
+   -------------------------------------------------------------------------- */
+
+/* PLACEHOLDER breakpoint */
+@media (min-width: 1024px) {
+	.pro-shop-repairs {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		column-gap: 1.5rem;
+	}
+
+	/* In the grid, each item has a rule underneath, and only the top row
+	   has one above. This stops the rules doubling up between rows */
+	.pro-shop-repairs li {
+		border-top: 0;
+		border-bottom: 1px solid color-mix(in srgb, var(--colour-black) 15%, transparent);
+	}
+
+	.pro-shop-repairs li:nth-child(-n + 2) {
+		border-top: 1px solid color-mix(in srgb, var(--colour-black) 15%, transparent);
+	}
+}
