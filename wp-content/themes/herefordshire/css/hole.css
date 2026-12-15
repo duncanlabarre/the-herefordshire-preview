@@ -92,8 +92,9 @@
 }
 
 /* --------------------------------------------------------------------------
-   Tee stats and video: stacked on mobile, side by side on desktop. If a
-   hole only has one of them, it takes the full width.
+   Tee stats and Pro Tips: stacked on mobile, side by side on desktop
+   (stats left, tips right). If a hole only has one of them, it takes the
+   full width. The video sits underneath at the full container width.
    PLACEHOLDER layout and styling until you give me the design
    -------------------------------------------------------------------------- */
 
@@ -145,9 +146,9 @@
 }
 
 /* --------------------------------------------------------------------------
-   Pro Tips: green speech bubble under the stats and video, the full width
-   of the container with the text centred. Square corners to match the
-   rest of the site, a large quote mark and a tail at the bottom centre.
+   Pro Tips: green speech bubble to the right of the tee stats, with the
+   text centred. Square corners to match the rest of the site and a tail
+   at the bottom centre.
    PLACEHOLDER styling throughout, for you to approve or change
    -------------------------------------------------------------------------- */
 
@@ -163,11 +164,6 @@
 	text-align: center;
 }
 
-/* Space between the stats / video and the bubble */
-.hole-details + .pro-tips {
-	margin-top: 3rem; /* PLACEHOLDER */
-}
-
 /* The tail: a triangle hanging below the middle of the bubble */
 .pro-tips::after {
 	content: "";
@@ -181,23 +177,17 @@
 	translate: -50% 0;
 }
 
-/* Large opening quote mark in the heading font. The glyph sits high in its
-   line box, so the negative margin pulls the heading up underneath it */
-.pro-tips__icon {
-	display: block;
-	height: 0.5em;
-	margin-bottom: 0.25rem;
-	color: var(--colour-yellow);
-	font-family: var(--font-heading);
-	font-size: 6rem; /* PLACEHOLDER */
-	line-height: 1;
-}
-
 .pro-tips__heading {
 	margin: 0 0 1rem;
 	color: inherit; /* headings are green elsewhere, which would vanish here */
 	font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem); /* PLACEHOLDER */
 	line-height: 1.1;
+}
+
+/* Golf icon after the heading text */
+.pro-tips__icon {
+	margin-left: 0.35em; /* PLACEHOLDER */
+	color: var(--colour-yellow); /* PLACEHOLDER: same yellow the old quote mark used */
 }
 
 /* Text kept to a readable line length inside the wider bubble */
@@ -226,8 +216,14 @@
 }
 
 /* --------------------------------------------------------------------------
-   Video: fills its column at 16:9, whatever size the embed code says
+   Video: full container width under the stats and Pro Tips, at 16:9,
+   whatever size the embed code says
    -------------------------------------------------------------------------- */
+
+/* Space between the stats / Pro Tips and the video */
+.hole-details + .hole-video {
+	margin-top: 3rem; /* PLACEHOLDER */
+}
 
 .hole-video {
 	position: relative;
@@ -276,7 +272,7 @@
 		align-items: start; /* PLACEHOLDER: top-aligned, could be centred */
 	}
 
-	.hole-details + .pro-tips {
+	.hole-details + .hole-video {
 		margin-top: 4rem; /* PLACEHOLDER */
 	}
 
