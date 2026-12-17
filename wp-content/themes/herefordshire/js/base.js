@@ -424,6 +424,82 @@
 	}
 
 	/**
+	 * Reveal: elements fade gently up into place as they scroll into view.
+	 * Each one reveals once and then stays put.
+	 *
+	 * <div data-reveal>…</div>
+	 *
+	 * .reveal-ready is put on <html> by a small script in the <head>
+	 * (herefordshire_reveal_ready() in functions.php), so content is hidden
+	 * from the first paint and never shows, vanishes and fades back in.
+	 * That script skips it for reduced motion, and takes it off again if this
+	 * file hasn't run within a few seconds, so content is never left hidden.
+	 *
+	 * If several come into view at once, each starts a little after the one
+	 * before (--reveal-delay), so they settle in order rather than all together.
+	 * Timings live in css/base.css (Reveal).
+	 */
+	function initReveal() {
+		window.herefordshireReveal = true;
+
+		var elements = document.querySelectorAll( '[data-reveal]' );
+
+		if ( ! elements.length || ! document.documentElement.classList.contains( 'reveal-ready' ) ) {
+			return;
+		}
+
+		var observer = new IntersectionObserver( function ( entries ) {
+			reveal( entries.filter( function ( entry ) {
+				return entry.isIntersecting;
+			} ).map( function ( entry ) {
+				return entry.target;
+			} ) );
+		}, {
+			// Starts once the top of the element is about a third of the way up the screen.
+			rootMargin: '0px 0px -33% 0px'
+		} );
+
+		function reveal( list ) {
+			var index = 0;
+			list.forEach( function ( el ) {
+				if ( el.classList.contains( 'is-revealed' ) ) {
+					return;
+				}
+				el.style.setProperty( '--reveal-delay', ( index * 0.12 ) + 's' );
+				el.classList.add( 'is-revealed' );
+				observer.unobserve( el );
+				index++;
+			} );
+		}
+
+		// Anything on screen when the page opens (or after the browser puts the
+		// scroll position back on reload) fades in straight away, rather than
+		// waiting for it to reach the trigger line.
+		function revealOnScreen() {
+			var viewHeight = window.innerHeight;
+			reveal( Array.prototype.filter.call( elements, function ( el ) {
+				var rect = el.getBoundingClientRect();
+				return rect.top < viewHeight && rect.bottom > 0 && el.offsetParent !== null;
+			} ) );
+		}
+
+		revealOnScreen();
+		window.addEventListener( 'load', revealOnScreen );
+
+		elements.forEach( function ( el ) {
+			observer.observe( el );
+		} );
+
+		// Content near the very bottom of the page may never get that far up
+		// the screen, so reveal anything left once the page is scrolled to the end.
+		window.addEventListener( 'scroll', function () {
+			if ( window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2 ) {
+				revealOnScreen();
+			}
+		}, { passive: true } );
+	}
+
+	/**
 	 * Tabs: buttons that switch between panels, one panel showing at a time.
 	 * Arrow keys, Home and End move between tabs. A link to #panel-id opens
 	 * that tab, and switching tabs updates the address bar to match.
@@ -551,6 +627,7 @@
 		initScrollers();
 		initDrawers();
 		initStagger();
+		initReveal();
 		initWeather();
 		initDialogs();
 	} );

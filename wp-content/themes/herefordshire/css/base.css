@@ -1175,6 +1175,34 @@ h6 {
 }
 
 /* --------------------------------------------------------------------------
+   Reveal: content fades gently up into place as it scrolls into view.
+   Add data-reveal to an element. A script in the <head> adds .reveal-ready
+   to <html>, and js/base.js adds .is-revealed to each element as it comes
+   into view, so without JS (or with reduced motion) everything simply shows.
+   Only the reveal is animated: hiding is instant, so nothing ever fades out.
+   Hidden state only sets opacity to 0, so elements keep their own opacity
+   once revealed. Uses translate rather than transform so it doesn't clash
+   with any transforms already on the element.
+   -------------------------------------------------------------------------- */
+
+:root {
+	--reveal-distance: 1.25rem;   /* 20px rise. PLACEHOLDER */
+	--reveal-time: 2.2s;          /* PLACEHOLDER */
+	--reveal-ease: cubic-bezier(0.25, 1, 0.5, 1); /* soft ease-out. PLACEHOLDER */
+}
+
+.reveal-ready [data-reveal]:not(.is-revealed) {
+	opacity: 0;
+	translate: 0 var(--reveal-distance);
+}
+
+.reveal-ready [data-reveal].is-revealed {
+	transition:
+		opacity var(--reveal-time) var(--reveal-ease) var(--reveal-delay, 0s),
+		translate var(--reveal-time) var(--reveal-ease) var(--reveal-delay, 0s);
+}
+
+/* --------------------------------------------------------------------------
    Accessibility
    -------------------------------------------------------------------------- */
 
