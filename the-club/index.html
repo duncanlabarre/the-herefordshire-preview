@@ -47,7 +47,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 </style>
 
 <link rel="stylesheet" id="herefordshire-fonts-css" href="https://fonts.googleapis.com/css2?family=Cormorant:wght@400&amp;family=Rubik:wght@400;500&amp;display=swap" media="all">
-<link rel="stylesheet" id="herefordshire-base-css" href="https://duncanlabarre.github.io/the-herefordshire-preview/wp-content/themes/herefordshire/css/base.css?ver=1797339473" media="all">
+<link rel="stylesheet" id="herefordshire-base-css" href="https://duncanlabarre.github.io/the-herefordshire-preview/wp-content/themes/herefordshire/css/base.css?ver=1797508546" media="all">
 <link rel="stylesheet" id="herefordshire-page-css" href="https://duncanlabarre.github.io/the-herefordshire-preview/wp-content/themes/herefordshire/css/page.css?ver=1797338833" media="all">
 <link rel="stylesheet" id="herefordshire-club-css" href="https://duncanlabarre.github.io/the-herefordshire-preview/wp-content/themes/herefordshire/css/club.css?ver=1797338775" media="all">
 <link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://duncanlabarre.github.io/the-herefordshire-preview/xmlrpc.php?rsd">
@@ -63,16 +63,22 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 <header class="site-header" data-scroll-class="is-scrolled">
 
 		<div class="site-header__left">
-		<a class="site-header__phone text-small" href="tel:+441432830219">
-			<i class="fa-light fa-bell-concierge" aria-hidden="true"></i>
-			<span class="site-header__phone-number">01432 830219</span>
+				<button class="burger" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu" data-drawer-toggle="site-menu">
+			<span class="burger__line"></span>
+			<span class="burger__line"></span>
+		</button>
+
+		<a class="site-header__call" href="tel:+441432830219" data-drawer-include="site-menu">
+			<i class="fa-light fa-phone" aria-hidden="true"></i>
+			<span class="screen-reader-text">Call us on 01432 830219</span>
 		</a>
 
-				<a class="site-header__map text-small" href="https://maps.app.goo.gl/gtekY9KHxeLZj5nr9" target="_blank" rel="noopener">
-			<i class="fa-light fa-location-dot" aria-hidden="true"></i>
-			<span>HR4 8LY</span>
-			<span class="screen-reader-text">(opens Google Maps in a new tab)</span>
-		</a>
+				<div class="site-header__contact">
+			<a class="site-header__phone text-small" href="tel:+441432830219">
+				<i class="fa-light fa-bell-concierge" aria-hidden="true"></i>
+				<span class="site-header__phone-number">01432 830219</span>
+			</a>
+		</div>
 	</div>
 
 		<a class="site-header__brand" href="https://duncanlabarre.github.io/the-herefordshire-preview/" rel="home" data-drawer-include="site-menu">
@@ -80,20 +86,11 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 	</a>
 
 		<div class="site-header__right">
+		<a class="site-header__members text-small" href="https://duncanlabarre.github.io/the-herefordshire-preview/memberships/" data-drawer-include="site-menu">
+			Memberships		</a>
+
 				<a class="site-header__book button text-small" href="https://herefordshire.intelligentgolf.co.uk/visitorbooking/" target="_blank" rel="noopener" data-drawer-include="site-menu">
 			Book now <span class="screen-reader-text">(opens in a new tab)</span>		</a>
-
-		<div class="site-header__icons">
-			<a class="site-header__call" href="tel:+441432830219" data-drawer-include="site-menu">
-				<i class="fa-light fa-phone" aria-hidden="true"></i>
-				<span class="screen-reader-text">Call us on 01432 830219</span>
-			</a>
-
-						<button class="burger" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu" data-drawer-toggle="site-menu">
-				<span class="burger__line"></span>
-				<span class="burger__line"></span>
-			</button>
-		</div>
 	</div>
 
 </header>
@@ -181,10 +178,6 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 	</li>
 </ul>
 		</div>
-
-				<a class="drawer__logo" href="https://duncanlabarre.github.io/the-herefordshire-preview/" rel="home">
-			<img src="https://duncanlabarre.github.io/the-herefordshire-preview/wp-content/themes/herefordshire/images/the-herefordshire-golf-club-logo-white.png" alt="The Herefordshire Golf Club" width="191" height="219">
-		</a>
 	</nav>
 </div>
 
@@ -221,7 +214,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 		<div class="page-section__head">
 			<h2 id="club-facilities-heading" class="page-section__heading">Facilities</h2>
 			<div class="page-section__text">
-				<p>Here at The Herefordshire we boast some of the best facilities in the area, from our stunning clubhouse to our famous Halfway House. If you have any questions about our facilities, please don’t hesitate to contact us by <a href="mailto:clubmanager@herefordshiregolfclub.com">email</a> or on <a href="tel:+441432830219">01432 830219</a>.</p>
+				<p>Here at The Herefordshire we boast some of the best facilities in the area, from our stunning clubhouse to our famous Halfway House. If you have any questions about our facilities, please don’t hesitate to contact us by <a href="mailto:pro@herefordshiregolfclub.com">email</a> or on <a href="tel:+441432830219">01432 830219</a>.</p>
 			</div>
 		</div>
 
@@ -367,7 +360,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 				<h2 class="site-footer__heading text-small">Contact</h2>
 				<ul class="site-footer__list">
 					<li><a class="site-footer__link" href="tel:+441432830219">01432 830219</a></li>
-										<li><a class="site-footer__link" href="mailto:clubmanager@herefordshiregolfclub.com">clubmanager@herefordshiregolfclub.com</a></li>
+					<li><a class="site-footer__link" href="mailto:pro@herefordshiregolfclub.com">pro@herefordshiregolfclub.com</a></li>
 				</ul>
 
 				<ul class="site-footer__social">

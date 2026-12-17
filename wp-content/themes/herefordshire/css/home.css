@@ -121,10 +121,33 @@
 	margin: 1.5rem 0 0;
 }
 
-/* Book a Tee Time: white box, no image */
+/* Right-hand column: Book a Tee Time box on top, course image underneath */
+.home-course__aside {
+	display: flex;
+	flex-direction: column;
+	gap: 2rem; /* PLACEHOLDER: gap between the tee box and the image */
+}
+
+/* Desktop only: hidden once the columns stack */
+.home-course__aside-media {
+	display: none;
+	overflow: hidden;
+	background-color: var(--colour-grey);
+}
+
+.home-course__aside-image {
+	display: block;
+	width: 100%;
+	height: 100%;
+	aspect-ratio: 3 / 2;
+	object-fit: cover;
+}
+
+/* Book a Tee Time: white box with a yellow border, no image */
 .home-tee {
 	padding: 2rem; /* PLACEHOLDER */
-	background-color: #ffffff;
+	background-color: var(--colour-white);
+	border: solid 1px var(--colour-yellow);
 }
 
 .home-tee__heading {
@@ -151,13 +174,26 @@
 	.home-course__inner {
 		grid-template-columns: 3fr 2fr; /* 60 / 40 */
 		gap: 3rem; /* PLACEHOLDER */
-		align-items: start;
+		align-items: stretch; /* both columns share the row height */
 	}
 
-	/* Tee box sits at the bottom of the row, level with the Course Overview CTA */
+	/* Image grows to fill the space under the tee box, down to the bottom of the Course Overview */
+	.home-course__aside-media {
+		display: block;
+		position: relative;
+		flex: 1 1 auto;
+		min-height: 12rem; /* PLACEHOLDER */
+	}
+
+	/* Taken out of the flow so the image never makes the row taller than the Course Overview */
+	.home-course__aside-image {
+		position: absolute;
+		inset: 0;
+		aspect-ratio: auto;
+	}
+
 	.home-tee {
-		align-self: end;
-		padding: 3rem 2.5rem; /* PLACEHOLDER */
+		padding: 2.5rem 1.5rem; /* PLACEHOLDER: tighter sides so the heading fits on one line */
 	}
 }
 

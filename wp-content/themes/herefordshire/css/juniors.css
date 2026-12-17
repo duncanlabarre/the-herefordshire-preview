@@ -3,4 +3,211 @@
    Shared hero and sections are in page.css
    ========================================================================== */
 
-/* Nothing specific yet. Page-only styles go here when we tweak this page */
+/* .button is styled for links; these reset the browser's own <button> look */
+button.button {
+	font-family: var(--font-body);
+	line-height: inherit;
+	cursor: pointer;
+}
+
+/* --------------------------------------------------------------------------
+   Safe Golf: copy on the left (about 67%), EDI and Safeguarding cards
+   stacked in a narrower column on the right (about 33%) from 768px
+   (uses .split from page.css)
+   -------------------------------------------------------------------------- */
+
+/* One card per row at every width */
+.safe-golf__cards {
+	grid-template-columns: 1fr;
+}
+
+/* PLACEHOLDER breakpoint */
+@media (min-width: 768px) {
+	/* Cards line up with the top of the copy rather than the middle */
+	.safe-golf {
+		grid-template-columns: 2fr 1fr;
+		align-items: start;
+	}
+
+	.safe-golf .page-section__head {
+		margin-bottom: 0;
+	}
+}
+
+/* --------------------------------------------------------------------------
+   Club Welfare Officer: photo beside the copy.
+   The photo is only 186 x 241px, so it's shown at that size, not stretched
+   to a half-width column. PLACEHOLDER: swap in a larger photo to go bigger
+   -------------------------------------------------------------------------- */
+
+.welfare {
+	display: grid;
+	gap: 2rem; /* PLACEHOLDER */
+}
+
+.welfare__image {
+	display: block;
+	width: 100%;
+	max-width: 186px;
+	height: auto;
+}
+
+.welfare__content {
+	margin-bottom: 0;
+}
+
+/* PLACEHOLDER breakpoint */
+@media (min-width: 768px) {
+	.welfare {
+		grid-template-columns: auto 1fr;
+		gap: 3rem; /* PLACEHOLDER */
+		align-items: center;
+	}
+}
+
+/* --------------------------------------------------------------------------
+   Welfare popover: Dave's introduction set out like a letter.
+   White page with a thin green frame inset from the edge, the club logo on
+   the brand gradient at the top, and a photo-and-signature sign-off.
+   Wider than the default dialog in base.css. Scrolls inside if taller
+   than the screen. Sizes and spacing are PLACEHOLDERS
+   -------------------------------------------------------------------------- */
+
+.dialog--letter {
+	width: min(100% - 2 * var(--gutter), 42rem);
+	/* White gap between the dialog edge and the green frame */
+	padding: 0.5rem;
+}
+
+.dialog--letter .dialog__panel {
+	padding: 1rem 1rem 2rem;
+	border: 3px solid var(--colour-green);
+}
+
+/* Letterhead box, same gradient as the footer */
+.letter-head {
+	position: relative;
+	display: flex;
+	justify-content: center;
+	margin-bottom: 2rem;
+	padding: 2rem 1rem;
+	background: var(--gradient-green);
+}
+
+/* Both logos at the same height, side by side */
+.letter-head__logos {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 2rem; /* PLACEHOLDER */
+	height: 5.25rem; /* PLACEHOLDER logo height */
+}
+
+.letter-head__logo {
+	display: block;
+	width: auto;
+	height: 100%;
+}
+
+/* Close button sits on the gradient, so it's white */
+.letter-head .dialog__close {
+	top: 0.5rem;
+	right: 0.5rem;
+	color: var(--colour-white);
+}
+
+.dialog--letter .dialog__heading,
+.dialog--letter .dialog__text,
+.dialog--letter .letter-sign,
+.dialog--letter .dialog__cta {
+	margin-inline: 1rem;
+}
+
+.welfare-letter p {
+	margin: 0 0 1rem;
+}
+
+/* Sign-off: photo on the left, signature and contact details beside it */
+.letter-sign {
+	display: grid;
+	grid-template-columns: 6rem 1fr;
+	gap: 1.25rem;
+	align-items: center;
+	margin-top: 1.5rem;
+}
+
+.letter-sign__photo {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.letter-sign__signature {
+	display: block;
+	width: 10rem;
+	max-width: 100%;
+	height: auto;
+}
+
+.letter-sign__role {
+	margin: 0.5rem 0 0.75rem;
+	color: var(--colour-yellow);
+}
+
+.letter-sign__contact {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	opacity: 0.8;
+}
+
+/* Icon then the link, icons in a fixed-width column so the text lines up */
+.letter-sign__contact li {
+	display: flex;
+	align-items: baseline;
+	gap: 0.6rem;
+}
+
+.letter-sign__contact li + li {
+	margin-top: 0.25rem;
+}
+
+.letter-sign__contact i {
+	flex: 0 0 1rem;
+	text-align: center;
+	color: var(--colour-green); /* PLACEHOLDER icon colour */
+}
+
+.letter-sign__contact a {
+	color: inherit;
+	text-decoration-color: var(--colour-yellow);
+	text-underline-offset: 0.2em;
+	overflow-wrap: anywhere;
+}
+
+.letter-sign__contact a:hover {
+	color: var(--colour-yellow);
+}
+
+/* PLACEHOLDER breakpoint */
+@media (min-width: 768px) {
+	.dialog--letter {
+		padding: 0.75rem;
+	}
+
+	.dialog--letter .dialog__panel {
+		padding: 1.5rem 1.5rem 2.5rem;
+	}
+
+	.dialog--letter .dialog__heading,
+	.dialog--letter .dialog__text,
+	.dialog--letter .letter-sign,
+	.dialog--letter .dialog__cta {
+		margin-inline: 1.5rem;
+	}
+
+	.letter-sign {
+		grid-template-columns: 8rem 1fr;
+		gap: 1.5rem;
+	}
+}

@@ -52,11 +52,11 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 </style>
 
 <link rel="stylesheet" id="herefordshire-fonts-css" href="https://fonts.googleapis.com/css2?family=Cormorant:wght@400&amp;family=Rubik:wght@400;500&amp;display=swap" media="all">
-<link rel="stylesheet" id="herefordshire-base-css" href="https://duncanlabarre.github.io/the-herefordshire-preview/wp-content/themes/herefordshire/css/base.css?ver=1797339473" media="all">
+<link rel="stylesheet" id="herefordshire-base-css" href="https://duncanlabarre.github.io/the-herefordshire-preview/wp-content/themes/herefordshire/css/base.css?ver=1797508546" media="all">
 <link rel="stylesheet" id="herefordshire-hole-card-css" href="https://duncanlabarre.github.io/the-herefordshire-preview/wp-content/themes/herefordshire/css/hole-card.css?ver=1797335995" media="all">
 <link rel="stylesheet" id="herefordshire-page-css" href="https://duncanlabarre.github.io/the-herefordshire-preview/wp-content/themes/herefordshire/css/page.css?ver=1797338833" media="all">
 <link rel="stylesheet" id="herefordshire-hole-css" href="https://duncanlabarre.github.io/the-herefordshire-preview/wp-content/themes/herefordshire/css/hole.css?ver=1797344731" media="all">
-<link rel="stylesheet" id="herefordshire-course-downloads-css" href="https://duncanlabarre.github.io/the-herefordshire-preview/wp-content/themes/herefordshire/css/course-downloads.css?ver=1797259946" media="all">
+<link rel="stylesheet" id="herefordshire-course-downloads-css" href="https://duncanlabarre.github.io/the-herefordshire-preview/wp-content/themes/herefordshire/css/course-downloads.css?ver=1797511618" media="all">
 <link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://duncanlabarre.github.io/the-herefordshire-preview/xmlrpc.php?rsd">
 <meta name="generator" content="WordPress 7.2">
 <link rel="canonical" href="https://duncanlabarre.github.io/the-herefordshire-preview/holes/hole-11/">
@@ -70,16 +70,22 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 <header class="site-header" data-scroll-class="is-scrolled">
 
 		<div class="site-header__left">
-		<a class="site-header__phone text-small" href="tel:+441432830219">
-			<i class="fa-light fa-bell-concierge" aria-hidden="true"></i>
-			<span class="site-header__phone-number">01432 830219</span>
+				<button class="burger" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu" data-drawer-toggle="site-menu">
+			<span class="burger__line"></span>
+			<span class="burger__line"></span>
+		</button>
+
+		<a class="site-header__call" href="tel:+441432830219" data-drawer-include="site-menu">
+			<i class="fa-light fa-phone" aria-hidden="true"></i>
+			<span class="screen-reader-text">Call us on 01432 830219</span>
 		</a>
 
-				<a class="site-header__map text-small" href="https://maps.app.goo.gl/gtekY9KHxeLZj5nr9" target="_blank" rel="noopener">
-			<i class="fa-light fa-location-dot" aria-hidden="true"></i>
-			<span>HR4 8LY</span>
-			<span class="screen-reader-text">(opens Google Maps in a new tab)</span>
-		</a>
+				<div class="site-header__contact">
+			<a class="site-header__phone text-small" href="tel:+441432830219">
+				<i class="fa-light fa-bell-concierge" aria-hidden="true"></i>
+				<span class="site-header__phone-number">01432 830219</span>
+			</a>
+		</div>
 	</div>
 
 		<a class="site-header__brand" href="https://duncanlabarre.github.io/the-herefordshire-preview/" rel="home" data-drawer-include="site-menu">
@@ -87,20 +93,11 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 	</a>
 
 		<div class="site-header__right">
+		<a class="site-header__members text-small" href="https://duncanlabarre.github.io/the-herefordshire-preview/memberships/" data-drawer-include="site-menu">
+			Memberships		</a>
+
 				<a class="site-header__book button text-small" href="https://herefordshire.intelligentgolf.co.uk/visitorbooking/" target="_blank" rel="noopener" data-drawer-include="site-menu">
 			Book now <span class="screen-reader-text">(opens in a new tab)</span>		</a>
-
-		<div class="site-header__icons">
-			<a class="site-header__call" href="tel:+441432830219" data-drawer-include="site-menu">
-				<i class="fa-light fa-phone" aria-hidden="true"></i>
-				<span class="screen-reader-text">Call us on 01432 830219</span>
-			</a>
-
-						<button class="burger" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu" data-drawer-toggle="site-menu">
-				<span class="burger__line"></span>
-				<span class="burger__line"></span>
-			</button>
-		</div>
 	</div>
 
 </header>
@@ -188,10 +185,6 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 	</li>
 </ul>
 		</div>
-
-				<a class="drawer__logo" href="https://duncanlabarre.github.io/the-herefordshire-preview/" rel="home">
-			<img src="https://duncanlabarre.github.io/the-herefordshire-preview/wp-content/themes/herefordshire/images/the-herefordshire-golf-club-logo-white.png" alt="The Herefordshire Golf Club" width="191" height="219">
-		</a>
 	</nav>
 </div>
 
@@ -374,102 +367,37 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 	<section class="page-section" aria-labelledby="downloads-heading">
 	<div class="container">
 		<div class="page-section__head">
-						<h2 id="downloads-heading" class="page-section__heading">Course Downloads</h2>
+						<h2 id="downloads-heading" class="page-section__heading">Course Downloads <i class="fa-light fa-download downloads-heading__icon" aria-hidden="true"></i></h2>
 		</div>
 
 		<ul class="downloads-list">
 							<li class="downloads-list__item">
-					<button class="downloads-list__button" type="button" aria-haspopup="dialog" data-dialog-open="download-scorecard">
-						<span class="downloads-list__title">Scorecard</span>
+					<a class="downloads-list__link" href="https://duncanlabarre.github.io/the-herefordshire-preview/wp-content/themes/herefordshire/files/Scorecard.jpeg" target="_blank" rel="noopener">
+						<span class="downloads-list__title">Scorecard <span class="screen-reader-text">(opens in a new tab)</span></span>
 						<i class="fa-light fa-file-pdf" aria-hidden="true"></i>
-					</button>
+					</a>
 				</li>
 							<li class="downloads-list__item">
-					<button class="downloads-list__button" type="button" aria-haspopup="dialog" data-dialog-open="download-slope-mens-white">
-						<span class="downloads-list__title">WHS Slope for the Mens White Course</span>
+					<a class="downloads-list__link" href="https://duncanlabarre.github.io/the-herefordshire-preview/wp-content/themes/herefordshire/files/WHS-Mens-White-Course-Table-April-2024.pdf" target="_blank" rel="noopener">
+						<span class="downloads-list__title">WHS Slope for the Mens White Course <span class="screen-reader-text">(opens in a new tab)</span></span>
 						<i class="fa-light fa-file-pdf" aria-hidden="true"></i>
-					</button>
+					</a>
 				</li>
 							<li class="downloads-list__item">
-					<button class="downloads-list__button" type="button" aria-haspopup="dialog" data-dialog-open="download-slope-mens-yellow">
-						<span class="downloads-list__title">WHS Slope for the Mens Yellow Course</span>
+					<a class="downloads-list__link" href="https://duncanlabarre.github.io/the-herefordshire-preview/wp-content/themes/herefordshire/files/WHS-Mens-Yellow-Course-Table-April-2024.pdf" target="_blank" rel="noopener">
+						<span class="downloads-list__title">WHS Slope for the Mens Yellow Course <span class="screen-reader-text">(opens in a new tab)</span></span>
 						<i class="fa-light fa-file-pdf" aria-hidden="true"></i>
-					</button>
+					</a>
 				</li>
 							<li class="downloads-list__item">
-					<button class="downloads-list__button" type="button" aria-haspopup="dialog" data-dialog-open="download-slope-ladies-red">
-						<span class="downloads-list__title">WHS Slope for the Ladies Red Course</span>
+					<a class="downloads-list__link" href="https://duncanlabarre.github.io/the-herefordshire-preview/wp-content/themes/herefordshire/files/WHS-Womens-Red-Course-Table-April-2024.pdf" target="_blank" rel="noopener">
+						<span class="downloads-list__title">WHS Slope for the Ladies Red Course <span class="screen-reader-text">(opens in a new tab)</span></span>
 						<i class="fa-light fa-file-pdf" aria-hidden="true"></i>
-					</button>
+					</a>
 				</li>
 					</ul>
 	</div>
 </section>
-
-	<dialog id="download-scorecard" class="dialog" aria-labelledby="download-scorecard-heading" data-dialog>
-		<div class="dialog__panel">
-			<button class="dialog__close" type="button" data-dialog-close aria-label="Close">
-				<i class="fa-light fa-xmark" aria-hidden="true"></i>
-			</button>
-
-			<h2 id="download-scorecard-heading" class="dialog__heading">Scorecard</h2>
-
-			<p class="dialog__text">PLACEHOLDER: short description of the scorecard.</p>
-
-			<p class="dialog__cta">
-				<a class="button text-small" href="#" download>
-					Download PDF				</a>
-			</p>
-		</div>
-	</dialog>
-	<dialog id="download-slope-mens-white" class="dialog" aria-labelledby="download-slope-mens-white-heading" data-dialog>
-		<div class="dialog__panel">
-			<button class="dialog__close" type="button" data-dialog-close aria-label="Close">
-				<i class="fa-light fa-xmark" aria-hidden="true"></i>
-			</button>
-
-			<h2 id="download-slope-mens-white-heading" class="dialog__heading">WHS Slope for the Mens White Course</h2>
-
-			<p class="dialog__text">PLACEHOLDER: short description of the slope table.</p>
-
-			<p class="dialog__cta">
-				<a class="button text-small" href="#" download>
-					Download PDF				</a>
-			</p>
-		</div>
-	</dialog>
-	<dialog id="download-slope-mens-yellow" class="dialog" aria-labelledby="download-slope-mens-yellow-heading" data-dialog>
-		<div class="dialog__panel">
-			<button class="dialog__close" type="button" data-dialog-close aria-label="Close">
-				<i class="fa-light fa-xmark" aria-hidden="true"></i>
-			</button>
-
-			<h2 id="download-slope-mens-yellow-heading" class="dialog__heading">WHS Slope for the Mens Yellow Course</h2>
-
-			<p class="dialog__text">PLACEHOLDER: short description of the slope table.</p>
-
-			<p class="dialog__cta">
-				<a class="button text-small" href="#" download>
-					Download PDF				</a>
-			</p>
-		</div>
-	</dialog>
-	<dialog id="download-slope-ladies-red" class="dialog" aria-labelledby="download-slope-ladies-red-heading" data-dialog>
-		<div class="dialog__panel">
-			<button class="dialog__close" type="button" data-dialog-close aria-label="Close">
-				<i class="fa-light fa-xmark" aria-hidden="true"></i>
-			</button>
-
-			<h2 id="download-slope-ladies-red-heading" class="dialog__heading">WHS Slope for the Ladies Red Course</h2>
-
-			<p class="dialog__text">PLACEHOLDER: short description of the slope table.</p>
-
-			<p class="dialog__cta">
-				<a class="button text-small" href="#" download>
-					Download PDF				</a>
-			</p>
-		</div>
-	</dialog>
 </main>
 
 <footer class="site-footer">
@@ -501,7 +429,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 				<h2 class="site-footer__heading text-small">Contact</h2>
 				<ul class="site-footer__list">
 					<li><a class="site-footer__link" href="tel:+441432830219">01432 830219</a></li>
-										<li><a class="site-footer__link" href="mailto:clubmanager@herefordshiregolfclub.com">clubmanager@herefordshiregolfclub.com</a></li>
+					<li><a class="site-footer__link" href="mailto:pro@herefordshiregolfclub.com">pro@herefordshiregolfclub.com</a></li>
 				</ul>
 
 				<ul class="site-footer__social">

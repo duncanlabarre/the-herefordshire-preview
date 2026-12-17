@@ -1,0 +1,66 @@
+/* ==========================================================================
+   Privacy Policy page template
+   Shared hero and sections are in page.css
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Policy text: one readable column of content from the page editor
+   -------------------------------------------------------------------------- */
+
+.policy {
+	max-width: 55rem; /* PLACEHOLDER: matches the Club Rules list */
+	margin-inline: auto;
+}
+
+.policy__updated {
+	margin: 0 0 2rem;
+	padding-bottom: 1rem;
+	border-bottom: 1px solid color-mix(in srgb, var(--colour-black) 15%, transparent);
+	color: var(--colour-yellow);
+}
+
+/* Headings added in the editor */
+.policy__content h2 {
+	margin: 2.5rem 0 1rem;
+	font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem); /* PLACEHOLDER */
+	line-height: 1.15;
+}
+
+.policy__content h3 {
+	margin: 2rem 0 0.75rem;
+	font-size: 1.5rem; /* PLACEHOLDER, matches .info-card__title */
+	line-height: 1.2;
+}
+
+.policy__content h2:first-child,
+.policy__content h3:first-child {
+	margin-top: 0;
+}
+
+/* Running text and lists */
+.policy__content p,
+.policy__content ul,
+.policy__content ol {
+	margin: 0 0 1rem;
+	opacity: 0.8;
+}
+
+.policy__content ul,
+.policy__content ol {
+	padding-left: 1.25rem;
+}
+
+.policy__content li {
+	margin-bottom: 0.4rem;
+}
+
+/* Links, same style as .page-section__text */
+.policy__content a {
+	color: inherit;
+	text-decoration-color: var(--colour-yellow);
+	text-underline-offset: 0.2em;
+}
+
+.policy__content a:hover {
+	color: var(--colour-yellow);
+}

@@ -1,10 +1,19 @@
 /* ==========================================================================
    Course downloads (includes/course-downloads.php): on the holes archive
-   and each hole page. The popovers themselves are styled in base.css
+   and each hole page
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   Downloads: one row per document, each opening a popover.
+   Heading icon: matches the Pro Tips icon on the hole pages
+   -------------------------------------------------------------------------- */
+
+.downloads-heading__icon {
+	margin-left: 0.35em; /* PLACEHOLDER */
+	color: var(--colour-yellow); /* PLACEHOLDER: same as the Pro Tips icon */
+}
+
+/* --------------------------------------------------------------------------
+   Downloads: one row per document, each opening the file in a new tab.
    PLACEHOLDER styling until you give me the design
    -------------------------------------------------------------------------- */
 
@@ -20,34 +29,29 @@
 	border-bottom: 1px solid var(--colour-off-white);
 }
 
-.downloads-list__button {
+.downloads-list__link {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
 	gap: 1rem;
-	width: 100%;
 	padding: 1rem 0;
-	border: 0;
-	background: none;
 	color: inherit;
-	font: inherit;
-	text-align: left;
-	cursor: pointer;
+	text-decoration: none;
 	transition: color 0.2s ease;
 }
 
-.downloads-list__button:hover,
-.downloads-list__button:focus-visible {
+.downloads-list__link:hover,
+.downloads-list__link:focus-visible {
 	color: var(--colour-yellow);
 }
 
-.downloads-list__button:focus-visible {
+.downloads-list__link:focus-visible {
 	outline: 1px solid currentColor;
 	outline-offset: 4px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.downloads-list__button {
+	.downloads-list__link {
 		transition: none;
 	}
 }
